@@ -40,7 +40,7 @@ One holding, several operating units that share management and refer work to eac
 ## Evidence on Hand
 
 - Client logos (from the live site): Siemens, Hitachi, Pertamina, Mayora, Indorama, Panca Traktor, KBN, Marui, Samudera, Samudra, DIM Cargo, WOOK, Infinith, one unnamed (`klien-02`). In `brand/clients/`.
-- Contact: tantrahachigroup@tachi.id, +62 811 1184 0091, Jl. Perum Villa Indah Permai Blok E6 No.33, Tl. Pucung, Kota Bekasi, Jawa Barat 17121.
+- Contact: tantrahachigroup@tachi.group, +62 811 1184 0091, Jl. Perum Villa Indah Permai Blok E6 No.33, Tl. Pucung, Kota Bekasi, Jawa Barat 17121.
 - No real photographs of fleet, office, team or work. No testimonials, case studies, shipment volumes or founding year on record. Do not invent any of these.
 
 ## Product Principles

@@ -4,7 +4,7 @@ export type Lang = 'id' | 'en';
 
 const PHONE = '6281111840091';
 export const PHONE_DISPLAY = '+62 811 1184 0091';
-export const EMAIL = 'tantrahachigroup@tachi.id';
+export const EMAIL = 'tantrahachigroup@tachi.group';
 export const wa = (text?: string) =>
   `https://wa.me/${PHONE}` + (text ? `?text=${encodeURIComponent(text)}` : '');
 
