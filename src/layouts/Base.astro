@@ -17,12 +17,14 @@ interface Props {
   alternates?: { id: string; en: string };
   /** Extra JSON-LD objects for this page. */
   schema?: object[];
+  /** Share image for link previews; defaults to the logistics photo. */
+  image?: ImageMetadata;
 }
 
-const { lang, title, description, noindex = false, alternates = { id: '/', en: '/en/' }, schema = [] } = Astro.props;
+const { lang, title, description, noindex = false, alternates = { id: '/', en: '/en/' }, schema = [], image = ogSource } = Astro.props;
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
-const og = await getImage({ src: ogSource, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const logo = await getImage({ src: mark, width: 512, format: 'png' });
 
 // Organization data for search engines. Foodworks is left out until it operates.

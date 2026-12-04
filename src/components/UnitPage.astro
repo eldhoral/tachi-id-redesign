@@ -45,7 +45,7 @@ if (!soon) {
   });
 }
 ---
-<Base lang={lang} title={p.title} description={p.description} alternates={{ id: unitHref('id', slug), en: unitHref('en', slug) }} schema={schema}>
+<Base lang={lang} title={p.title} description={p.description} alternates={{ id: unitHref('id', slug), en: unitHref('en', slug) }} schema={schema} image={unitPhotos[slug]}>
   <div class="k">
     <a class="skip" href="#main">{t.skip}</a>
 

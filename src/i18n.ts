@@ -174,8 +174,8 @@ const id = {
     },
     foodworks: {
       name: 'Tachi Foodworks',
-      title: 'Tachi Foodworks, unit food and beverage Tachi Group',
-      description: 'Tachi Foodworks adalah unit food and beverage Tachi Group yang sedang disiapkan. Calon mitra dan pemasok bisa menghubungi kami lewat WhatsApp.',
+      title: 'Tachi Foodworks, unit makanan dan minuman Tachi Group',
+      description: 'Tachi Foodworks adalah unit makanan dan minuman Tachi Group yang sedang disiapkan. Calon mitra dan pemasok bisa menghubungi kami lewat WhatsApp.',
       lead: 'Unit food and beverage yang sedang kami siapkan. Calon mitra dan pemasok bisa menghubungi kami sekarang.',
       servicesTitle: '',
       services: [] as { title: string; text: string }[],
