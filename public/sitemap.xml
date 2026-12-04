@@ -1,53 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://tachi.id/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.id/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.id/en/"/>
+    <loc>https://tachi.group/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/"/>
   </url>
   <url>
-    <loc>https://tachi.id/en/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.id/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.id/en/"/>
+    <loc>https://tachi.group/en/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/"/>
   </url>
   <url>
-    <loc>https://tachi.id/logistics/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.id/logistics/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.id/en/logistics/"/>
+    <loc>https://tachi.group/logistics/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/logistics/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/logistics/"/>
   </url>
   <url>
-    <loc>https://tachi.id/en/logistics/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.id/logistics/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.id/en/logistics/"/>
+    <loc>https://tachi.group/en/logistics/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/logistics/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/logistics/"/>
   </url>
   <url>
-    <loc>https://tachi.id/ads/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.id/ads/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.id/en/ads/"/>
+    <loc>https://tachi.group/ads/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/ads/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/ads/"/>
   </url>
   <url>
-    <loc>https://tachi.id/en/ads/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.id/ads/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.id/en/ads/"/>
+    <loc>https://tachi.group/en/ads/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/ads/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/ads/"/>
   </url>
   <url>
-    <loc>https://tachi.id/garage/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.id/garage/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.id/en/garage/"/>
+    <loc>https://tachi.group/garage/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/garage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/garage/"/>
   </url>
   <url>
-    <loc>https://tachi.id/en/garage/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.id/garage/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.id/en/garage/"/>
+    <loc>https://tachi.group/en/garage/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/garage/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/garage/"/>
   </url>
   <url>
-    <loc>https://tachi.id/foodworks/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.id/foodworks/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.id/en/foodworks/"/>
+    <loc>https://tachi.group/foodworks/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/foodworks/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/foodworks/"/>
   </url>
   <url>
-    <loc>https://tachi.id/en/foodworks/</loc>
-    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.id/foodworks/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.id/en/foodworks/"/>
+    <loc>https://tachi.group/en/foodworks/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/foodworks/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/foodworks/"/>
   </url>
 </urlset>
