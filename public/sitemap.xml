@@ -41,6 +41,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/garage/"/>
   </url>
   <url>
+    <loc>https://tachi.group/tech/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/tech/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/tech/"/>
+  </url>
+  <url>
+    <loc>https://tachi.group/en/tech/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/tech/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/tech/"/>
+  </url>
+  <url>
     <loc>https://tachi.group/foodworks/</loc>
     <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/foodworks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/foodworks/"/>

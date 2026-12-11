@@ -1,5 +1,11 @@
 ---
-import { Picture } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
+import cohesion from '../assets/portfolio/cohesion.webp';
+import fpsiUp from '../assets/portfolio/fpsi-up.webp';
+import marungga from '../assets/portfolio/marungga.webp';
+import performacita from '../assets/portfolio/performacita.webp';
+import wustari from '../assets/portfolio/wustari.webp';
+import taufiqAmir from '../assets/portfolio/taufiq-amir.webp';
 import Base from '../layouts/Base.astro';
 import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -16,6 +22,8 @@ const other = lang === 'id' ? 'en' : 'id';
 const site = Astro.site!;
 const url = new URL(unitHref(lang, slug), site).href;
 const soon = slug === 'foodworks';
+// Home-page screenshots of the Tachi Tech portfolio, taken at 1440x900.
+const shots: Record<string, ImageMetadata> = { cohesion, 'fpsi-up': fpsiUp, marungga, performacita, wustari, 'taufiq-amir': taufiqAmir };
 
 const schema: object[] = [
   {
@@ -76,6 +84,25 @@ if (!soon) {
           <h2 class="state">{p.servicesTitle || t.unitPage.servicesTitle}</h2>
           <ul class="rows unit-list">
             {p.services.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+          </ul>
+        </section>
+      )}
+
+      {'portfolio' in p && (
+        <section class="pad unit-sec" style="padding-top: 0">
+          <h2 class="state">{p.portfolioTitle}</h2>
+          <ul class="folio">
+            {p.portfolio.map((w) => (
+              <li>
+                <a href={w.url} class="plain" target="_blank" rel="noopener">
+                  <div class="tile"><Image src={shots[w.shot]} alt="" width={720} densities={[1, 2]} /></div>
+                  <p class="folio-kind">{w.kind}</p>
+                  <h3>{w.name}</h3>
+                  <p>{w.text}</p>
+                  <span class="ul acc">{new URL(w.url).host.replace('www.', '')} ↗</span>
+                </a>
+              </li>
+            ))}
           </ul>
         </section>
       )}

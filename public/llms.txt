@@ -1,6 +1,6 @@
 # Tachi Group
 
-> Tachi Group (PT Tantra Hachi Group, NIB 2710250030682) is a modern holding company based in Bekasi, Indonesia. It runs logistics, creative advertising, used-car and food and beverage businesses under one management. Slogan: "Stronger Together".
+> Tachi Group (PT Tantra Hachi Group, NIB 2710250030682) is a modern holding company based in Bekasi, Indonesia. It runs logistics, creative advertising, IT and website consulting, used-car and food and beverage businesses under one management. Slogan: "Stronger Together".
 
 Indonesian is the default language; English pages live under /en/.
 
@@ -9,6 +9,7 @@ Indonesian is the default language; English pages live under /en/.
 - [Tachi Logistics](https://tachi.group/logistics/): freight forwarding, warehouse and distribution management, supply chain solutions, customs clearance and handling, last mile (door-to-door) delivery and corporate logistics, domestic and international. Fleet of box vans, trucks, containers and courier motorbikes; customer service 24 hours. Tagline: "Delivering Beyond Distance".
 - [Tachi Ads](https://tachi.group/ads/): brand strategy, digital marketing, content and production.
 - [Tachi Garage](https://tachi.group/garage/): inspected used cars.
+- [Tachi Tech](https://tachi.group/tech/): IT and website consulting; builds company, foundation and professional profile websites and web apps. Portfolio: cohesion-foundation.org, up-academic-schedule.vercel.app, marungga.org, performacita.id, wustari.com, taufiq-amir.com.
 - [Tachi Foodworks](https://tachi.group/foodworks/): food and beverage, in preparation, not yet operating.
 
 ## Company

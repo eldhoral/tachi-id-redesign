@@ -50,6 +50,15 @@ a{color:inherit}
 .unit-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 40px;padding:28px 0}
 .unit-list h3{margin:0;font-size:clamp(28px,3vw,44px);font-weight:400;letter-spacing:-.03em;line-height:1.05}
 .unit-list p{margin:0;font-size:20px;max-width:40ch}
+.folio{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}
+.folio a{display:flex;flex-direction:column;gap:12px;height:100%}
+.folio .tile{height:auto;aspect-ratio:16/10;margin-bottom:8px;outline:1px solid #D4D4D4}
+.folio .tile img{object-position:top}
+.folio h3{margin:0;font-size:28px;font-weight:400;letter-spacing:-.03em;line-height:1.1}
+.folio p{margin:0;font-size:18px}
+.folio .folio-kind{font-size:16px;color:#6B6B6B}
+.folio .ul{margin-top:auto;padding-top:8px;align-self:flex-start;font-size:18px}
+@media (hover:hover) and (pointer:fine){.folio img{transition:transform 300ms var(--ease-out)}.folio a:hover img{transform:scale(1.03)}}
 .unit-why{padding-bottom:72px}
 .unit-why .unit-list p{color:#D4D4D4}
 .unit-others a{display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -302,4 +311,6 @@ a{color:inherit}
   .unit-list h3{font-size:28px}
   .unit-list p{font-size:18px}
   .unit-others .name{font-size:34px}
+  .folio{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:32px}
+  .folio h3{font-size:24px}
 }
