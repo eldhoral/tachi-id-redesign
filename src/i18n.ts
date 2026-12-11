@@ -29,13 +29,13 @@ const id = {
   statement: 'Satu kontak untuk logistik, periklanan, dan kendaraan.',
   points: [
     'Satu nomor WhatsApp untuk semua unit',
-    'Pengiriman dari Sabang sampai Merauke',
+    'Pengiriman domestik dan internasional',
     'Armada dari motor sampai kontainer',
     'Tim logistik siaga 24 jam, 7 hari',
     'Dokumen ekspor dan impor kami urus',
   ],
   dark: {
-    title: 'Kami kirim ke seluruh Indonesia dan mengurus dokumennya sampai barang diterima.',
+    title: 'Kami kirim ke seluruh Indonesia dan ke luar negeri, dan mengurus dokumennya sampai barang diterima.',
     unitsLabel: 'Unit bisnis, satu manajemen',
     unitWord: 'unit',
     stats: [
@@ -43,7 +43,7 @@ const id = {
       { label: 'Darat, laut, udara', value: '3 moda' },
     ],
     reachLabel: 'Jangkauan',
-    reach: 'Sabang–Merauke',
+    reach: 'Domestik & internasional',
     clients: 'Perusahaan yang sudah bekerja dengan unit kami',
   },
   services: {
@@ -89,7 +89,7 @@ const id = {
       tugu: 'Tugu 0 km Merauke–Sabang',
     },
     chat: 'Chat via WhatsApp',
-    ship: ['Kirim dari Sabang', 'sampai Merauke'],
+    ship: ['Kirim ke seluruh Indonesia', 'dan ke luar negeri'],
   },
   reel: { label: 'Video truk di jalan tol Indonesia, dengan rute dari Sabang sampai Merauke', play: 'Putar video', pause: 'Jeda video' },
   cta: 'Ceritakan kebutuhan Anda. Tim yang tepat akan membalas.',
@@ -108,8 +108,8 @@ const id = {
     logistics: {
       name: 'Tachi Logistics',
       title: 'Jasa Freight Forwarding dan Ekspedisi dari Bekasi | Tachi Logistics',
-      description: 'Tachi Logistics melayani pengiriman darat, laut, dan udara ke seluruh Indonesia, pergudangan dan distribusi, door to door, customs clearance, dan logistik korporat. Minta penawaran lewat WhatsApp.',
-      lead: 'Delivering beyond distance. Pengiriman darat, laut, dan udara dari Sabang sampai Merauke, lengkap dengan dokumen ekspor dan impor yang kami urus.',
+      description: 'Tachi Logistics melayani pengiriman darat, laut, dan udara, domestik dan internasional, pergudangan dan distribusi, door to door, customs clearance, dan logistik korporat. Minta penawaran lewat WhatsApp.',
+      lead: 'Delivering beyond distance. Pengiriman darat, laut, dan udara, domestik dan internasional, lengkap dengan dokumen ekspor dan impor yang kami urus.',
       servicesTitle: '',
       services: [
         { title: 'Freight forwarding', text: 'Kirim lewat darat, laut, atau udara, dan pantau posisi barang secara real-time.' },
@@ -121,7 +121,7 @@ const id = {
       ],
       whyTitle: 'Kenapa Tachi Logistics',
       reasons: [
-        { title: 'Sabang sampai Merauke', text: 'Jaringan operasional kami menjangkau berbagai kota dan daerah terpencil di seluruh Indonesia.' },
+        { title: 'Domestik dan internasional', text: 'Jaringan kami menjangkau kota dan daerah terpencil di seluruh Indonesia, juga pengiriman ke luar negeri lengkap dengan dokumen ekspor-impor.' },
         { title: 'Armada lengkap', text: 'Mobil box, truk, kontainer, dan motor ekspedisi, dipilih sesuai ukuran dan jenis muatan Anda.' },
         { title: 'Tarif kompetitif dan transparan', text: 'Harga kompetitif dengan sistem tarif yang jelas dan tanpa biaya tersembunyi.' },
         { title: 'Layanan pelanggan 24 jam', text: 'Kami siap melayani Anda kapan pun dibutuhkan.' },
@@ -209,13 +209,13 @@ const en: typeof id = {
   statement: 'One contact for logistics, advertising and vehicles.',
   points: [
     'One WhatsApp number for every unit',
-    'Delivery from Sabang to Merauke',
+    'Domestic and international shipping',
     'A fleet from motorbikes to containers',
     'Logistics team on call 24/7',
     'Export and import paperwork handled',
   ],
   dark: {
-    title: 'We ship across Indonesia and handle the paperwork until your goods arrive.',
+    title: 'We ship across Indonesia and overseas, and handle the paperwork until your goods arrive.',
     unitsLabel: 'Business units, one management',
     unitWord: 'units',
     stats: [
@@ -223,7 +223,7 @@ const en: typeof id = {
       { label: 'Land, sea, air', value: '3 modes' },
     ],
     reachLabel: 'Coverage',
-    reach: 'Sabang–Merauke',
+    reach: 'Domestic & international',
     clients: 'Companies that already work with our units',
   },
   services: {
@@ -269,7 +269,7 @@ const en: typeof id = {
       tugu: 'Kilometre zero monument, Merauke–Sabang',
     },
     chat: 'Chat on WhatsApp',
-    ship: ['Ship from Sabang', 'to Merauke'],
+    ship: ['Ship across Indonesia', 'and overseas'],
   },
   reel: { label: 'Video of trucks on Indonesian toll roads, with a route from Sabang to Merauke', play: 'Play video', pause: 'Pause video' },
   cta: 'Tell us what you need. The right team will reply.',
@@ -288,8 +288,8 @@ const en: typeof id = {
     logistics: {
       name: 'Tachi Logistics',
       title: 'Freight Forwarding and Shipping from Bekasi | Tachi Logistics',
-      description: 'Tachi Logistics ships by land, sea and air across Indonesia, with warehousing and distribution, door to door delivery, customs clearance and corporate logistics. Request a quote on WhatsApp.',
-      lead: 'Delivering beyond distance. Land, sea and air shipping from Sabang to Merauke, with the export and import paperwork handled for you.',
+      description: 'Tachi Logistics ships by land, sea and air, domestic and international, with warehousing and distribution, door to door delivery, customs clearance and corporate logistics. Request a quote on WhatsApp.',
+      lead: 'Delivering beyond distance. Land, sea and air shipping, domestic and international, with the export and import paperwork handled for you.',
       servicesTitle: '',
       services: [
         { title: 'Freight forwarding', text: 'Ship by land, sea or air, and follow your cargo in real time.' },
@@ -301,7 +301,7 @@ const en: typeof id = {
       ],
       whyTitle: 'Why Tachi Logistics',
       reasons: [
-        { title: 'Sabang to Merauke', text: 'Our operating network reaches cities and remote areas across Indonesia.' },
+        { title: 'Domestic and international', text: 'Our network reaches cities and remote areas across Indonesia, and we ship overseas with the export and import paperwork handled.' },
         { title: 'A complete fleet', text: 'Box vans, trucks, containers and courier motorbikes, matched to the size and type of your load.' },
         { title: 'Competitive, transparent rates', text: 'Competitive pricing with a clear rate system and no hidden charges.' },
         { title: '24-hour customer service', text: 'We are ready to help whenever you need us.' },

@@ -20,7 +20,7 @@ tachi.id is the group landing page for PT Tantra Hachi Group (Tachi Group), a ho
 
 ## Positioning
 
-One holding, several operating units that share management and refer work to each other: Tachi Logistics (freight, door-to-door, customs, corporate logistics, Sabang to Merauke), Tachi Ads (brand strategy, digital marketing, content, production), Tachi Garage (inspected used cars), and Tachi Foodworks (F&B, in preparation).
+One holding, several operating units that share management and refer work to each other: Tachi Logistics (freight, door-to-door, customs, corporate logistics; domestic and international shipping), Tachi Ads (brand strategy, digital marketing, content, production), Tachi Garage (inspected used cars), and Tachi Foodworks (F&B, in preparation).
 
 ## Capabilities and Constraints
 

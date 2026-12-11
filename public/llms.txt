@@ -6,7 +6,7 @@ Indonesian is the default language; English pages live under /en/.
 
 ## Business units
 
-- [Tachi Logistics](https://tachi.group/logistics/): freight forwarding, warehouse and distribution management, supply chain solutions, customs clearance and handling, last mile (door-to-door) delivery and corporate logistics across Indonesia, Sabang to Merauke. Fleet of box vans, trucks, containers and courier motorbikes; customer service 24 hours. Tagline: "Delivering Beyond Distance".
+- [Tachi Logistics](https://tachi.group/logistics/): freight forwarding, warehouse and distribution management, supply chain solutions, customs clearance and handling, last mile (door-to-door) delivery and corporate logistics, domestic and international. Fleet of box vans, trucks, containers and courier motorbikes; customer service 24 hours. Tagline: "Delivering Beyond Distance".
 - [Tachi Ads](https://tachi.group/ads/): brand strategy, digital marketing, content and production.
 - [Tachi Garage](https://tachi.group/garage/): inspected used cars.
 - [Tachi Foodworks](https://tachi.group/foodworks/): food and beverage, in preparation, not yet operating.
