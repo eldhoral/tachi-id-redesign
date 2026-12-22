@@ -27,6 +27,7 @@ const id = {
   nav: { label: 'Utama', footer: 'Bawah', units: 'Unit bisnis', services: 'Layanan', clients: 'Klien', contact: 'Kontak', cta: 'Chat WhatsApp' },
   heroLead: 'Logistik, periklanan, website, dan mobil bekas dari satu grup. Satu pesan WhatsApp, tim yang tepat membalas.',
   statement: 'Satu kontak untuk logistik, periklanan, website, dan kendaraan.',
+  slides: { label: 'Foto unit bisnis', prev: 'Foto sebelumnya', next: 'Foto berikutnya' },
   points: [
     'Satu nomor WhatsApp untuk semua unit',
     'Pengiriman domestik dan internasional',
@@ -88,6 +89,7 @@ const id = {
     ],
     alt: {
       sabang: 'Pelabuhan Balohan, Sabang',
+      dimsum: 'Dimsum kukus diambil dengan penjepit dari kukusan bambu besar',
       logistics: {
         sea: 'Kapal kontainer bersandar di pelabuhan dengan derek bongkar muat',
         air: 'Kargo udara di samping pesawat di apron bandara',
@@ -252,6 +254,7 @@ const en: typeof id = {
   nav: { label: 'Main', footer: 'Footer', units: 'Business units', services: 'Services', clients: 'Clients', contact: 'Contact', cta: 'Chat on WhatsApp' },
   heroLead: 'Logistics, advertising, websites and used cars from one group. One WhatsApp message, and the right team replies.',
   statement: 'One contact for logistics, advertising, websites and vehicles.',
+  slides: { label: 'Business unit photos', prev: 'Previous photo', next: 'Next photo' },
   points: [
     'One WhatsApp number for every unit',
     'Domestic and international shipping',
@@ -313,6 +316,7 @@ const en: typeof id = {
     ],
     alt: {
       sabang: 'Balohan Port, Sabang',
+      dimsum: 'Steamed dim sum lifted with tongs from a large bamboo steamer',
       logistics: {
         sea: 'Container ship docked at a port beneath loading cranes',
         air: 'Air cargo beside an aircraft on the airport apron',

@@ -135,6 +135,15 @@ a{color:inherit}
 .photos{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
 .strip{margin-top:16px}
 .tile.wide{height:auto;aspect-ratio:16/10}
+/* photo carousel: the tile keeps the mark still while the photos scroll under it */
+.track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:0}
+.tile:has(.track:focus-visible){outline:2px solid;outline-offset:4px}
+.track picture{flex:none;scroll-snap-align:start;scroll-snap-stop:always}
+@media (prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
+.slides-nav{display:flex;gap:14px;margin-top:20px;align-items:center;font-size:20px}
+.slides-nav span{margin-left:12px}
 .unit-sec .photos{margin-top:56px}
 .photos .tile{height:auto;aspect-ratio:4/3}
 /* Tachi mark in the corner of a photo. The file sits in public/: Astro's build drops an asset that

@@ -3,6 +3,8 @@ import { Image, Picture } from 'astro:assets';
 import { copy, wa, STEP_TILT, PHONE_DISPLAY, EMAIL, type Lang } from '../i18n';
 import sabang from '../assets/photos/balohan-sabang.webp';
 import tugu from '../assets/photos/tugu-0km.webp';
+// Unsplash ptUBOI5QouA (free licence, no credit required).
+import dimsum from '../assets/photos/dimsum.webp';
 import pertamina from '../assets/clients/pertamina.jpg';
 import siemens from '../assets/clients/siemens.jpg';
 import mayora from '../assets/clients/mayora.jpg';
@@ -42,6 +44,15 @@ const fill = ['transparent', 'var(--ac)', '#0B2E66', '#1E1E1E', '#9CC3F0'];
 // Service picker photos: the first four services are Tachi Logistics, the rest use their unit's photo.
 const servicePhotos = [logisticsPhotos.air, logisticsPhotos.racks, logisticsPhotos.van, logisticsPhotos.yard];
 const tileSizes = '(max-width: 900px) 100vw, 513px';
+
+// Photo carousel beside the opening statement.
+const unitAlt = (u: string) => t.units.items.find((i) => slug(i.name) === u)!.alt;
+const slides = [
+  { src: logisticsPhotos.sea, alt: t.units.alt.logistics.sea },
+  { src: dimsum, alt: t.units.alt.dimsum },
+  { src: unitPhotos.garage, alt: unitAlt('garage') },
+  { src: unitPhotos.tech, alt: unitAlt('tech') },
+];
 ---
 <div class="k">
   <a class="skip" href="#main">{t.skip}</a>
@@ -71,8 +82,19 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
       <div class="pad">
         <div class="two">
           <h2 class="state" style="max-width: 15ch">{t.statement}</h2>
-          <div class="tile logo wide" data-reveal>
-            <Picture src={logisticsPhotos.sea} alt={t.units.alt.logistics.sea} formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 50vw" />
+          <div data-slides>
+            <div class="tile logo wide" data-reveal>
+              <div class="track" data-track tabindex="0" role="group" aria-label={t.slides.label}>
+                {slides.map((s) => (
+                  <Picture src={s.src} alt={s.alt} formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 50vw" />
+                ))}
+              </div>
+            </div>
+            <div class="slides-nav">
+              <button type="button" class="navbtn" data-prev aria-label={t.slides.prev}>←</button>
+              <button type="button" class="navbtn" data-next aria-label={t.slides.next}>→</button>
+              <span data-label aria-live="polite">1 / {slides.length}</span>
+            </div>
           </div>
         </div>
         <div class="two points">
@@ -233,6 +255,40 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
 </div>
 
 <script>
+  // Fetch an element's hidden photos once it is on screen, so switching never shows a blank tile.
+  const preload = (el: Element) =>
+    new IntersectionObserver(([e], obs) => {
+      if (!e.isIntersecting) return;
+      el.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
+      obs.disconnect();
+    }).observe(el);
+
+  // Photo carousel: a native scroll-snap row, so swiping and arrow keys work without this script.
+  const slides = document.querySelector('[data-slides]');
+  if (slides) {
+    preload(slides);
+    const track = slides.querySelector<HTMLElement>('[data-track]')!;
+    const label = slides.querySelector<HTMLElement>('[data-label]')!;
+    const n = track.children.length;
+    let at = 0;
+    const show = (k: number) => {
+      at = (k + n) % n;
+      label.textContent = `${at + 1} / ${n}`;
+    };
+    const go = (d: number) => {
+      show(at + d);
+      track.scrollTo({ left: at * track.clientWidth });
+    };
+    slides.querySelector('[data-prev]')!.addEventListener('click', () => go(-1));
+    slides.querySelector('[data-next]')!.addEventListener('click', () => go(1));
+    // Read the position only after scrolling settles, so quick clicks still count from the target photo.
+    let settle = 0;
+    track.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(() => show(Math.round(track.scrollLeft / track.clientWidth)), 120);
+    });
+  }
+
   // Service picker: hover, focus or click shows that service's panel.
   const services = document.querySelector('[data-services]');
   if (services) {
@@ -243,12 +299,7 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.i === i)));
       panels.forEach((p) => (p.hidden = p.dataset.panel !== i));
     };
-    // Fetch the hidden panels' photos once the picker is on screen, so switching never shows a blank tile.
-    new IntersectionObserver(([e], obs) => {
-      if (!e.isIntersecting) return;
-      services.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
-      obs.disconnect();
-    }).observe(services);
+    preload(services);
     for (const b of buttons) for (const ev of ['click', 'pointerenter', 'focus']) b.addEventListener(ev, pick);
   }
 
