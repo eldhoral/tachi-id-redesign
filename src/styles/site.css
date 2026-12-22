@@ -27,6 +27,8 @@ a{color:inherit}
 .hero header{gap:24px;padding-top:40px;font-size:22px}
 .brand{display:inline-flex;align-items:center;gap:14px;align-self:start}
 .brand img{height:40px;width:auto;display:block}
+.brand span{line-height:1.1}
+.brand small{display:block;margin-top:4px;font-size:.7em;letter-spacing:0}
 .hero header nav,.hero .tools{display:flex;gap:32px}
 /* small laptops: the menu takes the room it needs, so it stays on one line */
 @media (min-width:901px) and (max-width:1439px){
