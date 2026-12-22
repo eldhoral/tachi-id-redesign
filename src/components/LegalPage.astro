@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import sk from '../assets/legal-sk.webp';
 import nib from '../assets/legal-nib.webp';
+import npwp from '../assets/legal-npwp.webp';
 import cert from '../assets/legal-ahli-kepabeanan.webp';
 import Base from '../layouts/Base.astro';
 import TopBar from './TopBar.astro';
@@ -13,7 +14,7 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const l = t.legal;
 const home = lang === 'id' ? '/' : '/en/';
-const docs: Record<string, ImageMetadata> = { sk, nib, cert };
+const docs: Record<string, ImageMetadata> = { sk, nib, cert, npwp };
 const schema = [{
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -47,14 +48,12 @@ const schema = [{
               <p class="legal-value" set:html={d.value} />
               <p>{d.text}</p>
             </div>
-            {d.doc && (
-              <figure>
-                <a href={docs[d.doc].src} target="_blank" rel="noopener" title={l.open}>
-                  <Picture src={docs[d.doc]} alt={d.alt} formats={['avif']} fallbackFormat="webp" width={1240} widths={[400, 800, 1240]} sizes="(max-width: 900px) 100vw, 50vw" />
-                </a>
-                <figcaption>{d.note}</figcaption>
-              </figure>
-            )}
+            <figure>
+              <a href={docs[d.doc].src} target="_blank" rel="noopener" title={l.open}>
+                <Picture src={docs[d.doc]} alt={d.alt} formats={['avif']} fallbackFormat="webp" width={1240} widths={[400, 800, 1240]} sizes="(max-width: 900px) 100vw, 50vw" />
+              </a>
+              <figcaption>{d.note}</figcaption>
+            </figure>
           </article>
         ))}
       </div>
