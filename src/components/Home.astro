@@ -37,10 +37,6 @@ const clients = [
   [samudra, 'Samudra'], [wook, 'WOOK'], [amtex, 'Amtex'], [jasaAsiaJaya, 'Jasa Asia Jaya'], [javaAgro, 'Java Agro Timber Investama'], [marui, 'PT Marui'], [antariksa, 'PT Antariksa'],
 ] as const;
 
-// Pixel "T" from the Tachi mark: 1 accent, 2 dark accent, 3 ink, 4 pale.
-const T = [1,1,1,1,1, 0,0,1,0,0, 0,0,1,0,0, 0,0,1,2,3, 0,0,1,0,0, 0,0,1,0,0, 0,0,4,0,0];
-const fill = ['transparent', 'var(--ac)', '#0B2E66', '#1E1E1E', '#9CC3F0'];
-
 // Service picker photos: the first four services are Tachi Logistics, the rest use their unit's photo.
 const servicePhotos = [logisticsPhotos.air, logisticsPhotos.racks, logisticsPhotos.van, logisticsPhotos.yard];
 const tileSizes = '(max-width: 900px) 100vw, 513px';
@@ -96,14 +92,6 @@ const slides = [
               <span data-label aria-live="polite">1 / {slides.length}</span>
             </div>
           </div>
-        </div>
-        <div class="two points">
-          <div aria-hidden="true" class="px" data-reveal-group>
-            {T.map((v, i) => <span style={`background:${fill[v]};--d:${i * 45}ms`}></span>)}
-          </div>
-          <ul class="rows" style="list-style: none; margin: 0; padding: 0; font-size: 26px; letter-spacing: -.02em">
-            {t.points.map((p) => <li>{p}</li>)}
-          </ul>
         </div>
       </div>
     </section>

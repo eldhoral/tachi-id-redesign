@@ -74,11 +74,8 @@ a{color:inherit}
 .case h3 a{text-decoration:none}
 @media (hover:hover) and (pointer:fine){.case h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;opacity:1}}
 
-/* statement + pixel T */
+/* statement */
 .statement{padding:150px 0 140px}
-.points{margin-top:140px;align-items:center}
-.px{display:grid;grid-template-columns:repeat(5,40px);gap:24px;margin-left:clamp(0px,15vw,216px)}
-.px span{width:40px;height:40px}
 
 /* dark panel */
 .dark{background:#1E1E1E;color:#FFFFFF;padding:72px 0 32px}
@@ -198,7 +195,6 @@ a{color:inherit}
 @starting-style{.panel,.step{opacity:0;filter:blur(2px);transform:translateY(4px)}}
 
 /* scroll reveals: hidden only when JS can reveal them */
-.px span{transition:opacity 500ms var(--ease-out),transform 600ms var(--ease-out);transition-delay:var(--d)}
 [data-reveal]{transition:clip-path 700ms var(--ease-in-out)}
 [data-reveal] img{transition:transform 900ms var(--ease-out)}
 .pair [data-reveal]+[data-reveal]{transition-delay:80ms}
@@ -211,7 +207,6 @@ a{color:inherit}
   .intro .lead{animation-delay:150ms}
   .intro .hero-cta{animation-delay:210ms}
   @media (scripting:enabled){
-    .px:not(.in) span{opacity:0;transform:scale(.6)}
     [data-reveal]:not(.in){clip-path:inset(0 0 100% 0)}
     [data-reveal]:not(.in) img{transform:scale(1.08)}
   }
@@ -226,10 +221,8 @@ a{color:inherit}
   .box,.navbtn,.hero-cta,.chat,.hero-cta svg,.chat svg,.dock svg{transition:none!important}
   .panel,.step{transition:opacity 200ms ease}
   @starting-style{.panel,.step{opacity:0;filter:none;transform:none}}
-  .px span{transition:opacity 400ms ease;transition-delay:0ms}
   [data-reveal]{transition:opacity 500ms ease}
   @media (scripting:enabled){
-    .px:not(.in) span{opacity:0}
     [data-reveal]:not(.in){opacity:0}
   }
 }
@@ -250,10 +243,6 @@ a{color:inherit}
   .hero .huge{padding-left:12px;font-size:calc((100vw - 24px) / 2.62);transform:translateY(12%);margin-top:48px} /* "Tachi" + "Group" measure 2.59em */
 
   .statement{padding:72px 0 64px}
-  .points{margin-top:48px;gap:40px}
-  .px{grid-template-columns:repeat(5,28px);gap:14px;margin-left:0}
-  .px span{width:28px;height:28px}
-  .points .rows{font-size:22px!important}
   .rows>*{padding:16px 0}
 
   .dark{padding:48px 0 24px}

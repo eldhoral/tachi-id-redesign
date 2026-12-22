@@ -28,13 +28,6 @@ const id = {
   heroLead: 'Logistik, periklanan, website, dan mobil bekas dari satu grup. Satu pesan WhatsApp, tim yang tepat membalas.',
   statement: 'Satu kontak untuk logistik, periklanan, website, dan kendaraan.',
   slides: { label: 'Foto unit bisnis', prev: 'Foto sebelumnya', next: 'Foto berikutnya' },
-  points: [
-    'Satu nomor WhatsApp untuk semua unit',
-    'Pengiriman domestik dan internasional',
-    'Armada dari motor sampai kontainer',
-    'Tim logistik siaga 24 jam, 7 hari',
-    'Dokumen ekspor dan impor kami urus',
-  ],
   dark: {
     title: 'Kami kirim ke seluruh Indonesia dan ke luar negeri, dan mengurus dokumennya sampai barang diterima.',
     unitsLabel: 'Unit bisnis, satu manajemen',
@@ -255,13 +248,6 @@ const en: typeof id = {
   heroLead: 'Logistics, advertising, websites and used cars from one group. One WhatsApp message, and the right team replies.',
   statement: 'One contact for logistics, advertising, websites and vehicles.',
   slides: { label: 'Business unit photos', prev: 'Previous photo', next: 'Next photo' },
-  points: [
-    'One WhatsApp number for every unit',
-    'Domestic and international shipping',
-    'A fleet from motorbikes to containers',
-    'Logistics team on call 24/7',
-    'Export and import paperwork handled',
-  ],
   dark: {
     title: 'We ship across Indonesia and overseas, and handle the paperwork until your goods arrive.',
     unitsLabel: 'Business units, one management',
