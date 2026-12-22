@@ -14,8 +14,9 @@ interface Props {
   unit?: string;
 }
 
-const { lang, home, alt, waText, unit = 'group' } = Astro.props;
+const { lang, home, alt, unit = 'group' } = Astro.props;
 const t = copy[lang];
+const waText = Astro.props.waText ?? t.waGroup;
 const homeHref = lang === 'id' ? '/' : '/en/';
 ---
 <header class="pad two">

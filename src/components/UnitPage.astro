@@ -5,7 +5,6 @@ import fpsiUp from '../assets/portfolio/fpsi-up.webp';
 import marungga from '../assets/portfolio/marungga.webp';
 import performacita from '../assets/portfolio/performacita.webp';
 import wustari from '../assets/portfolio/wustari.webp';
-import taufiqAmir from '../assets/portfolio/taufiq-amir.webp';
 import Base from '../layouts/Base.astro';
 import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
@@ -24,7 +23,7 @@ const site = Astro.site!;
 const url = new URL(unitHref(lang, slug), site).href;
 const soon = slug === 'foodworks';
 // Home-page screenshots of the Tachi Tech portfolio, taken at 1440x900.
-const shots: Record<string, ImageMetadata> = { cohesion, 'fpsi-up': fpsiUp, marungga, performacita, wustari, 'taufiq-amir': taufiqAmir };
+const shots: Record<string, ImageMetadata> = { cohesion, 'fpsi-up': fpsiUp, marungga, performacita, wustari };
 
 const schema: object[] = [
   {
@@ -73,7 +72,7 @@ if (!soon) {
             <svg aria-hidden="true" viewBox="0 0 44 24" width="32" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 12h42M31 1l11 11-11 11"></path></svg>
           </a>
         </div>
-        <div class:list={['tile', { logo: slug === 'logistics' }]} data-reveal>
+        <div class="tile" data-reveal>
           <Picture src={unitPhotos[slug]} alt={unit.alt} formats={['avif']} fallbackFormat="webp" width={1026} widths={[400, 800, 1026]} sizes="(max-width: 900px) 100vw, 640px" loading="eager" fetchpriority="high" />
         </div>
       </div>

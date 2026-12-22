@@ -1,5 +1,6 @@
 {
   "trailingSlash": true,
+  "rewrites": [{ "source": "/api/wa/", "destination": "/api/wa" }],
   "redirects": [
     { "source": "/logistic", "destination": "/logistics/", "permanent": true },
     { "source": "/logistic/", "destination": "/logistics/", "permanent": true },

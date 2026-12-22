@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { copy, wa, legalHref, orgHref, type Lang } from '../i18n';
+import { unitHref, slugOf } from '../unitPhotos';
 import mark from '../assets/tachi-mark.png';
 
 interface Props {
@@ -12,13 +13,19 @@ interface Props {
   unit?: string;
 }
 
-const { lang, home, waText, unit = 'group' } = Astro.props;
+const { lang, home, unit = 'group' } = Astro.props;
 const t = copy[lang];
+const waText = Astro.props.waText ?? t.waGroup;
 ---
 <footer class="pad foot">
   <p aria-hidden="true" class="huge acc lockup"><Image src={mark} alt="" width={290} densities={[1, 2]} /><span>Tachi</span><small style="margin-top: .05em">Group</small></p>
   <div class="two foot-row">
-    <a href={wa(waText)} class="ul acc tap" style="font-size: 30px; align-self: start" data-wa={`${unit}:footer`}>{t.footer.chat}</a>
+    <div>
+      <a href={wa(waText)} class="ul acc tap" style="font-size: 30px" data-wa={`${unit}:footer`}>{t.footer.chat}</a>
+      <nav aria-label={t.nav.units} class="rows foot-nav foot-units">
+        {t.units.items.map((u) => <a href={unitHref(lang, slugOf(u.name))} class="plain">{u.name}</a>)}
+      </nav>
+    </div>
     <nav aria-label={t.nav.footer} class="rows foot-nav">
       <a href={`${home}#unit`} class="plain">{t.nav.units}</a>
       <a href={`${home}#layanan`} class="plain">{t.nav.services}</a>

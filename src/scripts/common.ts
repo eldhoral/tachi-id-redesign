@@ -1,13 +1,13 @@
 // Behaviour shared by every page: WhatsApp click counting, scroll reveals and the phone
 // WhatsApp bar.
 
-// Count WhatsApp clicks (unit + button + language) via the Worker; sendBeacon survives the
+// Count WhatsApp clicks (unit + button + language) via api/wa.js; sendBeacon survives the
 // navigation to wa.me. Nothing personal is sent.
 document.addEventListener('click', (e) => {
   const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-wa]');
   if (!a) return;
   const [unit, place] = a.dataset.wa!.split(':');
-  navigator.sendBeacon?.('/api/wa', JSON.stringify({ unit, place, lang: document.documentElement.lang }));
+  navigator.sendBeacon?.('/api/wa/', JSON.stringify({ unit, place, lang: document.documentElement.lang }));
 });
 
 // Scroll reveals, once each: photos wipe in from the bottom.

@@ -1,5 +1,5 @@
 ---
-// A row of logistics photos, each with the Tachi mark in the corner.
+// A row of logistics photos. They are stock, so they never carry the Tachi mark.
 import { Picture } from 'astro:assets';
 import { logisticsPhotos, type LogisticsPhoto } from '../logisticsPhotos';
 import { copy, type Lang } from '../i18n';
@@ -10,7 +10,7 @@ const alt = copy[lang].units.alt.logistics;
 ---
 <div class="photos" style={`--n:${show.length}`}>
   {show.map((k) => (
-    <div class="tile logo" data-reveal>
+    <div class="tile" data-reveal>
       <Picture src={logisticsPhotos[k]} alt={alt[k]} formats={['avif']} fallbackFormat="webp" width={1000} widths={[300, 600, 1000]} sizes={`(max-width: 900px) 50vw, ${Math.round(100 / show.length)}vw`} />
     </div>
   ))}

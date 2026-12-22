@@ -102,12 +102,14 @@ a{color:inherit}
 /* services */
 .services{background:#FFFFFF;margin-top:16px;padding-top:50px}
 .svc-title{margin:0 0 90px;font-size:26px;font-weight:400;line-height:1.2;max-width:18ch}
-.services .left{padding-right:40px;border-right:1px solid #E2E2E2;padding-bottom:60px}
-.services .right{padding:0 0 60px 40px;display:flex;flex-direction:column;justify-content:center;gap:48px}
-.panel{display:flex;flex-direction:column;gap:32px}
+/* title and one row per service on the left; the last row takes the height a tall panel adds */
+.picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(calc(var(--n) + 1),auto) minmax(60px,1fr)}
+.picker>.svc-title,.picker>.svc{grid-column:1;justify-self:start}
+.panel{grid-column:2;grid-row:1/-1;display:flex;flex-direction:column;justify-content:center;gap:32px;padding:0 0 60px 40px;border-left:1px solid #E2E2E2}
+.panel-text{margin:0;font-size:30px;line-height:1.2;letter-spacing:-.02em;max-width:22ch}
 .panel .tile{background:#EFEFEF}
 .svc{display:block;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;font-size:clamp(40px,4.6vw,68px);line-height:1.12;letter-spacing:-.035em;color:#8A8A8A;transition:color 250ms ease}
-.svc[aria-pressed="true"]{color:#1E1E1E}
+.svc[aria-expanded="true"]{color:#1E1E1E}
 .extra{padding:120px 10px 110px 20px;font-size:clamp(36px,3.6vw,54px);line-height:1;letter-spacing:-.035em}
 .extra{border-right:1px solid #E2E2E2}
 .extra:first-child{padding-left:10px}
@@ -170,12 +172,12 @@ a{color:inherit}
 .case h3,.big{margin:0;font-size:clamp(44px,4.6vw,68px);font-weight:400;letter-spacing:-.04em;line-height:1}
 .case sup{font-size:20px;letter-spacing:0;vertical-align:top;margin-left:6px;white-space:nowrap}
 .case .body p{margin:0;max-width:30ch;font-size:20px}
-.case .body>a{font-size:20px;align-self:flex-start}
+.case .links{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:20px}
 .tile{background:#FFFFFF;height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tile>img,.tile picture,.tile picture img{width:100%;height:100%;object-fit:cover}
 .photos{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
 .tile.wide{height:auto;aspect-ratio:16/10}
-/* photo carousel: the tile keeps the mark still while the photos scroll under it */
+/* photo carousel */
 .track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .track:focus-visible{outline:0}
@@ -186,10 +188,6 @@ a{color:inherit}
 .slides-nav span{margin-left:12px}
 .unit-sec .photos{margin-top:56px}
 .photos .tile{height:auto;aspect-ratio:4/3}
-/* Tachi mark in the corner of a photo. The file sits in public/: Astro's build drops an asset that
-   only CSS still needs after the <Image> versions are made. */
-.logo{position:relative}
-.logo::after{content:'';position:absolute;left:0;bottom:0;width:56px;height:56px;background:var(--ac) url('/tachi-mark-white.webp') center/32px auto no-repeat}
 .chat{background:var(--ac);height:330px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--on)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px;max-width:520px}
 .pair img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
@@ -215,6 +213,8 @@ a{color:inherit}
 .foot-nav{font-size:30px;letter-spacing:-.02em;display:grid}
 .foot-nav>:first-child{border-top:0;padding-top:0}
 .foot-nav>:last-child{border-bottom:0}
+.foot-units{margin-top:22px}
+.foot-units>:first-child{border-top:1px solid #D4D4D4;padding-top:22px}
 
 /* ---------- motion ---------- */
 .k{--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);--ease-drawer:cubic-bezier(.32,.72,0,1)}
@@ -300,11 +300,12 @@ a{color:inherit}
 
   .services{padding-top:32px}
   .svc-title{margin-bottom:28px}
-  .services .left{border-right:0;padding:0 0 24px}
-  .services .right{padding:24px 0 40px;border-top:1px solid #E2E2E2;gap:0}
+  /* the answer opens under the tapped row, short enough to stay on screen */
+  .picker{display:block;padding-bottom:32px}
   .svc{font-size:40px;padding:2px 0}
-  .panel{gap:20px}
-  .panel p:last-child{font-size:24px!important}
+  .panel{gap:12px;padding:8px 0 20px;border-left:0}
+  .panel .tile{display:none}
+  .panel-text{font-size:24px}
   .extra{border-right:0!important;border-bottom:1px solid #E2E2E2;padding:28px 0;font-size:32px}
   .extra:last-child{border-bottom:0}
 
@@ -341,7 +342,6 @@ a{color:inherit}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .photos .tile:last-child:nth-child(odd){grid-column:1/-1}
   .unit-sec .photos{margin-top:32px}
-  .photos .logo::after{width:40px;height:40px;background-size:24px auto}
 
   .reel{margin-top:24px}
   .reel-toggle{top:8px;right:8px;font-size:14px;padding:0 14px}

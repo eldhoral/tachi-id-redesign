@@ -1,6 +1,7 @@
 # tachi.id
 
-Landing page for PT Tantra Hachi Group. Astro static site, deployed to Cloudflare.
+Landing page for PT Tantra Hachi Group. Astro static site. The live site, tachi.group, is on Vercel
+and redeploys on every push to `main`; the Cloudflare setup below also works.
 
 Requires Node 22.23.4 or newer (`nvm use` reads `.nvmrc`).
 
@@ -9,11 +10,18 @@ npm install
 npm run dev       # http://localhost:4321
 npm run build     # astro check + static build into dist/
 npm run deploy    # build, then wrangler deploy (needs a Cloudflare login)
-npx wrangler dev  # after a build: the real Worker, redirects and /api/wa on :8787
+npx wrangler dev  # after a build: the real Worker, redirects and /api/wa/ on :8787
 ```
 
 Copy for both languages lives in `src/i18n.ts`. Indonesian is served at `/`, English at `/en/`.
 The hero video and the video band are rendered from `video/` (a separate Remotion project, see its `package.json`).
+
+## WhatsApp click counting
+
+Every WhatsApp button sends its unit, position and page language to `/api/wa/`. On Vercel, `api/wa.js`
+writes each click to the runtime logs: open the project → Logs and search for `wa-click`. Vercel keeps
+those logs for 1 hour on Hobby and 1 day on Pro. On Cloudflare, `worker.js` keeps them in Analytics Engine.
+Both check clicks with `api/_click.js`.
 
 ## Cloudflare
 
@@ -21,7 +29,7 @@ Git integration (Workers Builds): build command `npm run build`, deploy command 
 environment variable `NODE_VERSION=22.23.4`.
 
 - `wrangler.jsonc` serves `dist/` as static assets, with `404.html` for unknown paths.
-- `worker.js` only handles `POST /api/wa`, which counts WhatsApp clicks in the Analytics Engine
+- `worker.js` only handles `POST /api/wa/`, which counts WhatsApp clicks in the Analytics Engine
   dataset `tachi_whatsapp_clicks` (unit, button, language; no cookies or personal data).
 - `public/_redirects` maps the old WordPress URLs to sections of the new page.
 - `public/_headers` sets security headers and caching.

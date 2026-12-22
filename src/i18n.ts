@@ -5,8 +5,8 @@ export type Lang = 'id' | 'en';
 const PHONE = '6281111840091';
 export const PHONE_DISPLAY = '+62 811 1184 0091';
 export const EMAIL = 'tantrahachigroup@tachi.group';
-export const wa = (text?: string) =>
-  `https://wa.me/${PHONE}` + (text ? `?text=${encodeURIComponent(text)}` : '');
+// The message is required, so no button can open an empty chat.
+export const wa = (text: string) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 
 const id = {
   meta: {
@@ -16,6 +16,8 @@ const id = {
   },
   skip: 'Langsung ke konten',
   nav: { label: 'Utama', footer: 'Bawah', units: 'Unit bisnis', services: 'Layanan', legal: 'Legalitas', org: 'Organisasi', clients: 'Klien', contact: 'Kontak', cta: 'Chat WhatsApp' },
+  // Opening message for buttons that belong to no single unit: the visitor keeps the need that applies.
+  waGroup: 'Halo Tachi Group, saya butuh bantuan untuk (pilih salah satu): logistik / iklan / website / mobil bekas.',
   heroLead: 'Logistik, periklanan, website, dan mobil bekas dari satu grup. Satu pesan WhatsApp, tim yang tepat membalas.',
   statement: 'Satu kontak untuk logistik, periklanan, website, dan kendaraan.',
   slides: { label: 'Foto unit bisnis', prev: 'Foto sebelumnya', next: 'Foto berikutnya' },
@@ -48,7 +50,6 @@ const id = {
   },
   services: {
     title: 'Pilih layanan, kami hubungkan ke tim yang menanganinya',
-    groupLabel: 'Pilih layanan',
     ask: 'Tanya soal ini via WhatsApp',
     message: (unit: string, label: string) => `Halo ${unit}, saya ingin bertanya soal ${label}.`,
     items: [
@@ -60,7 +61,7 @@ const id = {
       { label: 'Digital', unit: 'Tachi Ads', text: 'Kami rancang, jalankan, dan laporkan kampanye iklan berbayar di kanal digital.' },
       { label: 'Konten', unit: 'Tachi Ads', text: 'Konten rutin untuk media sosial perusahaan Anda, dari ide sampai unggahan.' },
       { label: 'Mobil bekas', unit: 'Tachi Garage', text: 'SUV, MPV, sedan, dan city car. Tiap unit diperiksa dulu, kondisi dan suratnya kami tunjukkan.' },
-      { label: 'Website', unit: 'Tachi Tech', text: 'Situs perusahaan, yayasan, atau profil pribadi, dan aplikasi web dengan login. Enam contohnya bisa Anda buka di halaman Tachi Tech.' },
+      { label: 'Website', unit: 'Tachi Tech', text: 'Situs perusahaan, yayasan, atau profil pribadi, dan aplikasi web dengan login. Contohnya bisa Anda buka di halaman Tachi Tech.' },
       { label: 'F&B', unit: 'Tachi Foodworks', text: 'Unit food and beverage yang sedang kami siapkan. Kami mencari mitra dan pemasok pertama.' },
     ],
     extras: [['Customs', 'clearance'], ['Produksi', 'kreatif'], ['Mobil bekas', 'terperiksa']],
@@ -76,7 +77,7 @@ const id = {
   },
   units: {
     title: 'Lima unit, satu manajemen',
-    hello: (unit: string) => `Halo ${unit}, saya ingin bertanya.`,
+    more: (unit: string) => `Selengkapnya tentang ${unit}`,
     items: [
       { name: 'Tachi Logistics', tag: 'Logistik', alt: 'Truk melintas di jalan tol di bawah jalan layang', cta: 'Minta penawaran pengiriman', text: 'Freight darat, laut, dan udara, gudang dan distribusi, pengiriman door to door, customs clearance, dan logistik korporat untuk kebutuhan industri.' },
       { name: 'Tachi Ads', tag: 'Kreatif', alt: 'Desainer bekerja dengan tablet gambar dan kartu warna', cta: 'Kirim brief ke Tachi Ads', text: 'Strategi merek, identitas visual, iklan digital, dan produksi konten untuk perusahaan yang ingin dikenal pembelinya.' },
@@ -220,8 +221,8 @@ const id = {
     tech: {
       name: 'Tachi Tech',
       title: 'Konsultan IT dan Jasa Pembuatan Website dari Bekasi | Tachi Tech',
-      description: 'Tachi Tech membuat website perusahaan, yayasan, dan profil profesional, serta aplikasi web seperti sistem informasi akademik. Lihat enam portofolionya, lalu konsultasi lewat WhatsApp.',
-      lead: 'Konsultasi IT dan pembuatan website, dari situs profil sampai aplikasi web dengan login. Enam hasil kerja kami masih tayang. Buka dan coba sendiri.',
+      description: 'Tachi Tech membuat website perusahaan, yayasan, dan profil profesional, serta aplikasi web seperti sistem informasi akademik. Lihat portofolionya, lalu konsultasi lewat WhatsApp.',
+      lead: 'Konsultasi IT dan pembuatan website, dari situs profil sampai aplikasi web dengan login. Lihat hasil kerja kami di portofolio, lalu buka situsnya.',
       servicesTitle: '',
       services: [
         { title: 'Website perusahaan dan organisasi', text: 'Situs profil, program, berita, dan kontak untuk perusahaan, yayasan, dan lembaga.' },
@@ -236,11 +237,10 @@ const id = {
         { shot: 'marungga', name: 'Marungga Foundation', url: 'https://marungga.org/', kind: 'Situs yayasan', text: 'Yayasan di Kupang, NTT, untuk pendidikan, kesehatan ibu dan anak, ekonomi warga, dan pengurangan risiko bencana. Programnya tercatat per tahun dan lokasi, lengkap dengan galeri video dan halaman donasi.' },
         { shot: 'performacita', name: 'Performacita', url: 'https://www.performacita.id/', kind: 'Situs perusahaan', text: 'Konsultan human capital dan pengembangan organisasi sejak 1994. Calon klien memilih topik dan mengirim permintaan konsultasi langsung dari halaman utama.' },
         { shot: 'wustari', name: 'Dr. Wustari L. Mangundjaya', url: 'https://www.wustari.com/', kind: 'Profil profesional', text: 'Psikolog organisasi dan penasihat kebijakan ketenagakerjaan dengan pengalaman lebih dari 35 tahun. Riwayat akademik, riset, blog, buku, dan e-jurnalnya ada di satu situs.' },
-        { shot: 'taufiq-amir', name: 'Taufiq Amir', url: 'https://taufiq-amir.com/', kind: 'Blog penulis', text: 'Akademisi Universitas Bakrie yang menulis soal resiliensi dan kepemimpinan positif. Situsnya memuat buku, ulasan, artikel media, info pelatihan, dan arsip tulisan sejak 2008.' },
       ],
       whyTitle: 'Kenapa Tachi Tech',
       reasons: [
-        { title: 'Hasil kerja yang bisa dibuka', text: 'Semua situs di portofolio masih tayang. Buka dan coba sendiri sebelum memutuskan.' },
+        { title: 'Hasil kerja yang bisa dibuka', text: 'Setiap proyek di portofolio punya tautan ke situsnya. Buka dulu sebelum memutuskan.' },
         { title: 'Bahasa Indonesia dan Inggris', text: 'Kami sudah membuat situs dua bahasa untuk pembaca di Indonesia dan luar negeri.' },
         { title: 'Satu grup, satu nomor', text: 'Butuh logo dan konten juga? Tim Tachi Ads ada di grup yang sama, cukup satu nomor WhatsApp.' },
       ],
@@ -277,6 +277,7 @@ const en: typeof id = {
   },
   skip: 'Skip to content',
   nav: { label: 'Main', footer: 'Footer', units: 'Business units', services: 'Services', legal: 'Legality', org: 'Organisation', clients: 'Clients', contact: 'Contact', cta: 'Chat on WhatsApp' },
+  waGroup: 'Hello Tachi Group, I need help with (pick one): logistics / advertising / website / used cars.',
   heroLead: 'Logistics, advertising, websites and used cars from one group. One WhatsApp message, and the right team replies.',
   statement: 'One contact for logistics, advertising, websites and vehicles.',
   slides: { label: 'Business unit photos', prev: 'Previous photo', next: 'Next photo' },
@@ -309,7 +310,6 @@ const en: typeof id = {
   },
   services: {
     title: 'Pick a service and we connect you to the team that runs it',
-    groupLabel: 'Choose a service',
     ask: 'Ask about this on WhatsApp',
     message: (unit: string, label: string) => `Hello ${unit}, I would like to ask about ${label}.`,
     items: [
@@ -321,7 +321,7 @@ const en: typeof id = {
       { label: 'Digital', unit: 'Tachi Ads', text: 'We plan, run and report on paid advertising campaigns across digital channels.' },
       { label: 'Content', unit: 'Tachi Ads', text: 'Regular content for your company’s social media, from idea to published post.' },
       { label: 'Used cars', unit: 'Tachi Garage', text: 'SUVs, MPVs, sedans and city cars. Every car is inspected first, and we show you its condition and papers.' },
-      { label: 'Website', unit: 'Tachi Tech', text: 'Company, foundation or personal sites, and web apps with sign-in. You can open six examples on the Tachi Tech page.' },
+      { label: 'Website', unit: 'Tachi Tech', text: 'Company, foundation or personal sites, and web apps with sign-in. You can open examples on the Tachi Tech page.' },
       { label: 'F&B', unit: 'Tachi Foodworks', text: 'A food and beverage unit we are preparing now. We are looking for our first partners and suppliers.' },
     ],
     extras: [['Customs', 'clearance'], ['Creative', 'production'], ['Inspected', 'used cars']],
@@ -337,7 +337,7 @@ const en: typeof id = {
   },
   units: {
     title: 'Five units, one management',
-    hello: (unit: string) => `Hello ${unit}, I would like to ask a question.`,
+    more: (unit: string) => `More about ${unit}`,
     items: [
       { name: 'Tachi Logistics', tag: 'Logistics', alt: 'Trucks on a toll road beneath a flyover', cta: 'Request a shipping quote', text: 'Land, sea and air freight, warehousing and distribution, door to door delivery, customs clearance and corporate logistics for industrial needs.' },
       { name: 'Tachi Ads', tag: 'Creative', alt: 'A designer working with a drawing tablet and colour swatches', cta: 'Send Tachi Ads a brief', text: 'Brand strategy, visual identity, digital ads and content production for companies that want buyers to know their name.' },
@@ -481,8 +481,8 @@ const en: typeof id = {
     tech: {
       name: 'Tachi Tech',
       title: 'IT Consulting and Website Development from Bekasi | Tachi Tech',
-      description: 'Tachi Tech builds websites for companies, foundations and professionals, and web apps such as an academic information system. See six live projects, then talk to us on WhatsApp.',
-      lead: 'IT consulting and website development, from profile sites to web apps with sign-in. Six of our projects are live. Open them and try them yourself.',
+      description: 'Tachi Tech builds websites for companies, foundations and professionals, and web apps such as an academic information system. See our portfolio, then talk to us on WhatsApp.',
+      lead: 'IT consulting and website development, from profile sites to web apps with sign-in. See our work in the portfolio, then open the sites.',
       servicesTitle: '',
       services: [
         { title: 'Company and organisation websites', text: 'Profile, programme, news and contact pages for companies, foundations and institutions.' },
@@ -497,11 +497,10 @@ const en: typeof id = {
         { shot: 'marungga', name: 'Marungga Foundation', url: 'https://marungga.org/', kind: 'Foundation site', text: 'A Kupang, East Nusa Tenggara foundation working on education, maternal and child health, community income and disaster risk reduction. Programmes are listed by year and location, with a video gallery and a donation page.' },
         { shot: 'performacita', name: 'Performacita', url: 'https://www.performacita.id/', kind: 'Company site', text: 'A human capital and organisational development consultancy founded in 1994. Prospective clients pick a topic and send a consultation request from the home page.' },
         { shot: 'wustari', name: 'Dr. Wustari L. Mangundjaya', url: 'https://www.wustari.com/', kind: 'Professional profile', text: 'An organisational psychologist and labour policy adviser with more than 35 years of experience. Her academic record, research, blog, books and e-journals sit on one site.' },
-        { shot: 'taufiq-amir', name: 'Taufiq Amir', url: 'https://taufiq-amir.com/', kind: 'Author blog', text: 'A Bakrie University academic who writes about resilience and positive leadership. The site holds his books, reviews, media articles, training details and posts going back to 2008.' },
       ],
       whyTitle: 'Why Tachi Tech',
       reasons: [
-        { title: 'Work you can open', text: 'Every site in the portfolio is live. Open it and try it before you decide.' },
+        { title: 'Work you can open', text: 'Every project in the portfolio links to its site. Take a look before you decide.' },
         { title: 'Indonesian and English', text: 'We have built bilingual sites for readers in Indonesia and abroad.' },
         { title: 'One group, one number', text: 'Need a logo and content too? Tachi Ads is in the same group, on the same WhatsApp number.' },
       ],
