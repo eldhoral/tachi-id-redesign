@@ -15,7 +15,13 @@ const { lang } = Astro.props;
 const t = copy[lang];
 const l = t.legal;
 const home = lang === 'id' ? '/' : '/en/';
-const docs: Record<string, ImageMetadata> = { sk, nib, cert, npwp };
+// copy: what the copy button puts on the clipboard; the NPWP goes without spaces, as forms take it.
+const docs: Record<string, { img: ImageMetadata; pdf: string; copy?: string }> = {
+  sk: { img: sk, pdf: '/files/sk-menteri-hukum-pt-tantra-hachi-group.pdf', copy: 'AHU-0091903.AH.01.01.TAHUN 2025' },
+  nib: { img: nib, pdf: '/files/nib-pt-tantra-hachi-group.pdf', copy: '2710250030682' },
+  npwp: { img: npwp, pdf: '/files/npwp-pt-tantra-hachi-group.pdf', copy: '1000000006491734' },
+  cert: { img: cert, pdf: '/files/sertifikat-ahli-kepabeanan-dhio-tantra.pdf' },
+};
 const schema = [{
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -43,16 +49,22 @@ const schema = [{
       </section>
 
       <div class="pad legal">
+        <nav aria-label={l.overview} class="rows legal-index">
+          {l.items.map((d) => <a href={`#${d.doc}`} class="plain"><span class="acc">{d.label}</span><span set:html={d.value} /></a>)}
+        </nav>
         {l.items.map((d) => (
           <article id={d.doc}>
             <div>
-              <h2 class="acc">{d.label}</h2>
+              <h2 class="acc" id={`${d.doc}-label`}>{d.label}</h2>
               <p class="legal-value" set:html={d.value} />
+              {docs[d.doc].copy && (
+                <button type="button" class="copy ul acc" data-copy={docs[d.doc].copy} data-done={l.copied} aria-describedby={`${d.doc}-label`} hidden><span aria-live="polite">{l.copy}</span></button>
+              )}
               <p>{d.text}</p>
             </div>
             <figure>
-              <a href={docs[d.doc].src} class="plain" target="_blank" rel="noopener">
-                <Picture src={docs[d.doc]} alt={d.alt} formats={['avif']} fallbackFormat="webp" width={1240} widths={[400, 800, 1240]} sizes="(max-width: 900px) 100vw, 50vw" />
+              <a href={docs[d.doc].pdf} class="plain" target="_blank" rel="noopener">
+                <Picture src={docs[d.doc].img} alt={d.alt} formats={['avif']} fallbackFormat="webp" width={1240} widths={[400, 800, 1240]} sizes="(max-width: 900px) 100vw, 40vw" />
                 <span class="ul acc zoom">{l.open}</span>
               </a>
               <figcaption>{d.note}</figcaption>
@@ -61,9 +73,25 @@ const schema = [{
         ))}
       </div>
 
-      <ContactBlock lang={lang} />
+      <ContactBlock lang={lang} ask={l.ask} />
     </main>
 
-    <SiteFooter lang={lang} home={home} />
+    <SiteFooter lang={lang} home={home} waText={l.ask.wa} />
   </div>
 </Base>
+
+<script>
+  // Copy buttons start hidden, so they only show where the clipboard is available.
+  if (navigator.clipboard) document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    const label = b.querySelector('span')!;
+    const text = label.textContent;
+    let timer: number | undefined;
+    b.hidden = false;
+    b.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(b.dataset.copy!);
+      label.textContent = b.dataset.done!;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { label.textContent = text; }, 2000);
+    });
+  });
+</script>

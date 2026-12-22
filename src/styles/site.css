@@ -162,13 +162,20 @@ h1,h2,h3{text-wrap:balance}
 .vision p{margin:0;font-size:clamp(28px,3vw,44px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
 .vision ul{list-style:none;margin:0;padding:0;font-size:26px;letter-spacing:-.02em;text-wrap:balance}
 
-/* legality page: one row per document, details left and the first page right */
+/* legality page: a linked list of the numbers, then one row per document, details left and the first page right */
 .legal{padding-top:72px;padding-bottom:120px}
-.legal article{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding:48px 0;border-top:1px solid #D4D4D4}
+.legal-index{margin-bottom:24px;font-size:24px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.legal-index a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:4px 40px;padding:16px 0}
+.legal-index .acc{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
+.legal article{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;padding:48px 0;border-top:1px solid #D4D4D4}
+.legal .legal-index+article{border-top:0}
 .legal article:last-child{border-bottom:1px solid #D4D4D4}
 .legal h2{margin:0;font-size:20px;font-weight:400}
 .legal p{margin:20px 0 0;max-width:48ch;font-size:20px;line-height:1.4;text-wrap:pretty}
-.legal .legal-value{margin-top:8px;font-size:clamp(32px,3.6vw,52px);line-height:1.08;letter-spacing:-.035em}
+.legal .legal-value{margin-top:8px;font-size:clamp(32px,3.6vw,52px);line-height:1.08;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.legal .copy{min-height:44px;margin-top:8px;padding:0;border:0;background:none;font:inherit;font-size:20px;letter-spacing:inherit;cursor:pointer}
+/* the details stay in view beside a tall scan */
+@media (min-width:901px){.legal article>div{position:sticky;top:96px;align-self:start}}
 .legal figure{margin:0}
 .legal article{scroll-margin-top:76px}
 .legal figure a{display:block}
@@ -335,6 +342,9 @@ h1,h2,h3{text-wrap:balance}
   .panel-text{font-size:20px;line-height:1.35;letter-spacing:-.01em;max-width:none}
 
   .legal{padding-top:32px;padding-bottom:72px}
+  .legal-index{margin-bottom:0;font-size:20px}
+  .legal .legal-value{font-size:clamp(24px,7.4vw,48px)}
+  .legal-index a{grid-template-columns:minmax(0,1fr);padding:14px 0}
   .legal article{grid-template-columns:minmax(0,1fr);gap:28px;padding:32px 0}
   .legal p{font-size:18px}
   /* phones: managers stack under the director, hung from one line on the left */

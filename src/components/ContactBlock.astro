@@ -4,16 +4,21 @@ import { copy, legalHref, MAP, PHONE_DISPLAY, EMAIL, type Lang, type UnitSlug } 
 import UnitChat from './UnitChat.astro';
 import WaButton from './WaButton.astro';
 
-interface Props { lang: Lang; unit?: UnitSlug }
-const { lang, unit } = Astro.props;
+interface Props {
+  lang: Lang;
+  unit?: UnitSlug;
+  /** One specific request instead of the unit choice, for pages that belong to no unit. */
+  ask?: { closing: string; hint: string; cta: string; wa: string };
+}
+const { lang, unit, ask } = Astro.props;
 const t = copy[lang];
-const p = unit && t.pages[unit];
+const p = ask ?? (unit && t.pages[unit]);
 ---
 <section id="kontak" class="inset contact">
   <div class="pad">
     <h2 class="state">{p ? p.closing : t.cta}</h2>
     <p class="hint">{p ? p.hint : t.contact.hint}</p>
-    {p ? <WaButton text={p.wa} place={`${unit}:contact`}>{p.cta}</WaButton> : <UnitChat lang={lang} place="contact" />}
+    {p ? <WaButton text={p.wa} place={`${unit ?? 'group'}:contact`}>{p.cta}</WaButton> : <UnitChat lang={lang} place="contact" />}
     <div class="line">
       <a href={`tel:${PHONE_DISPLAY.replaceAll(' ', '')}`} class="ul tap" aria-label={`${t.contact.call} ${PHONE_DISPLAY}`}>{PHONE_DISPLAY}</a>
       <a href={`mailto:${EMAIL}`} class="ul tap">{EMAIL}</a>

@@ -17,7 +17,7 @@ const reveal = new IntersectionObserver((entries) => {
 document.querySelectorAll('[data-reveal]').forEach((el) => reveal.observe(el));
 
 // Phone WhatsApp bar: hidden over the hero, the service picker, the contact block and the
-// footer, which carry their own WhatsApp links. Over a unit card it names that unit.
+// footer, which carry their own WhatsApp links, and over the legality scans it would cover. Over a unit card it names that unit.
 const dock = document.querySelector<HTMLAnchorElement>('[data-dock]');
 if (dock) {
   const seen = new Set<Element>();
@@ -25,7 +25,7 @@ if (dock) {
     for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
     dock.classList.toggle('on', seen.size === 0);
   });
-  document.querySelectorAll('.hero, #layanan .picker, #kontak, footer').forEach((el) => io.observe(el));
+  document.querySelectorAll('.hero, #layanan .picker, .legal, #kontak, footer').forEach((el) => io.observe(el));
 
   const label = dock.querySelector('span')!;
   const plain = { unit: dock.dataset.wa!.split(':')[0], text: label.textContent!, href: dock.href };

@@ -91,16 +91,25 @@ const id = {
   // The customs certificate belongs to the director personally, so the copy names the holder.
   legal: {
     metaTitle: 'Legalitas dan Sertifikasi PT Tantra Hachi Group',
-    metaDescription: 'Dokumen legalitas PT Tantra Hachi Group: SK Menteri Hukum dan akta notaris, Nomor Induk Berusaha (NIB), NPWP, dan sertifikat Ahli Kepabeanan.',
+    metaDescription: 'Dokumen legalitas PT Tantra Hachi Group: SK Menteri Hukum, Nomor Induk Berusaha (NIB), NPWP, dan sertifikat Ahli Kepabeanan.',
     title: 'Legalitas',
     lead: 'Dokumen perusahaan dan sertifikasi PT Tantra Hachi Group.',
     items: [
-      { doc: 'sk', label: 'SK Menteri Hukum dan akta notaris', value: 'AHU-0091903.AH.01.01.<wbr>TAHUN 2025', text: 'Keputusan Menteri Hukum tentang pengesahan pendirian PT Tantra Hachi Group, ditetapkan 24 Oktober 2025. Dasarnya Akta Nomor 190 tanggal 23 Oktober 2025 yang dibuat oleh Notaris Gufi Laura Patricia, S.H., M.Kn.', alt: 'Halaman pertama SK Menteri Hukum tentang pengesahan pendirian PT Tantra Hachi Group', note: 'Halaman pertama.' },
-      { doc: 'nib', label: 'Nomor Induk Berusaha (NIB)', value: '2710250030682', text: 'Perizinan Berusaha Berbasis Risiko atas nama PT Tantra Hachi Group. Terbit 27 Oktober 2025, perubahan pertama 28 Oktober 2025.', alt: 'Halaman pertama NIB atas nama PT Tantra Hachi Group', note: 'Halaman pertama.' },
-      { doc: 'cert', label: 'Ahli Kepabeanan', value: 'Dhio Tantra, Direktur Utama', text: 'Lulus Ujian Sertifikasi Ahli Kepabeanan dari Pusdiklat Bea dan Cukai, Kementerian Keuangan, pada 24 Oktober 2024. Materi ujian: klasifikasi barang berdasarkan BTKI, nilai pabean dan penerimaan negara, prosedur impor dan ekspor, serta larangan, pembatasan, dan fasilitas kepabeanan.', alt: 'Sertifikat Ahli Kepabeanan atas nama Dhio Tantra, dinyatakan lulus', note: 'Nomor sertifikat, kode QR, NPP, dan data kelahiran sengaja disamarkan.' },
+      { doc: 'sk', label: 'SK Menteri Hukum', value: 'AHU-0091903.AH.01.01.<wbr>TAHUN&nbsp;2025', text: 'Keputusan Menteri Hukum tentang pengesahan pendirian PT Tantra Hachi Group, ditetapkan 24 Oktober 2025. Dasarnya Akta Nomor 190 tanggal 23 Oktober 2025 yang dibuat oleh Notaris Gufi Laura Patricia, S.H., M.Kn.', alt: 'Halaman pertama SK Menteri Hukum tentang pengesahan pendirian PT Tantra Hachi Group', note: 'Halaman pertama dari 2.' },
+      { doc: 'nib', label: 'Nomor Induk Berusaha (NIB)', value: '2710250030682', text: 'Perizinan Berusaha Berbasis Risiko atas nama PT Tantra Hachi Group. Terbit 27 Oktober 2025, perubahan pertama 28 Oktober 2025.', alt: 'Halaman pertama NIB atas nama PT Tantra Hachi Group', note: 'Halaman pertama dari 3. Email kontak kami sekarang tantrahachigroup@tachi.group.' },
       { doc: 'npwp', label: 'NPWP', value: '1000 0000 0649 1734', text: 'Terdaftar 27 Oktober 2025 di KPP Pratama Bekasi Utara.', alt: 'Kartu NPWP atas nama Tantra Hachi Group', note: 'Sisi depan kartu.' },
+      { doc: 'cert', label: 'Ahli Kepabeanan', value: 'Dhio Tantra, Direktur Utama', text: 'Lulus Ujian Sertifikasi Ahli Kepabeanan dari Pusdiklat Bea dan Cukai, Kementerian Keuangan, pada 24 Oktober 2024. Materi ujian: klasifikasi barang berdasarkan BTKI, nilai pabean dan penerimaan negara, prosedur impor dan ekspor, serta larangan, pembatasan, dan fasilitas kepabeanan.', alt: 'Sertifikat Ahli Kepabeanan atas nama Dhio Tantra, dinyatakan lulus', note: 'Nomor sertifikat, kode QR, NPP, data kelahiran, dan NIP penanda tangan sengaja ditutup.' },
     ],
-    open: 'Buka ukuran penuh di tab baru',
+    overview: 'Daftar dokumen',
+    open: 'Buka PDF di tab baru',
+    copy: 'Salin nomor',
+    copied: 'Nomor tersalin',
+    ask: {
+      closing: 'Butuh dokumen lengkap?',
+      hint: 'Sebutkan nama perusahaan Anda dan dokumen yang diperlukan.',
+      cta: 'Minta dokumen lengkap',
+      wa: 'Halo Tachi Group, saya ingin meminta dokumen legalitas PT Tantra Hachi Group. Nama perusahaan saya: ',
+    },
   },
   // Company profile slide 7.
   org: {
@@ -338,16 +347,25 @@ const en: typeof id = {
   // The customs certificate belongs to the director personally, so the copy names the holder.
   legal: {
     metaTitle: 'Company Documents of PT Tantra Hachi Group',
-    metaDescription: 'Documents of PT Tantra Hachi Group: establishment decree and deed, business number (NIB), tax number (NPWP) and customs expert certificate.',
+    metaDescription: 'Documents of PT Tantra Hachi Group: establishment decree, business number (NIB), tax number (NPWP) and customs expert certificate.',
     title: 'Company documents',
     lead: 'Registration papers and certification of PT Tantra Hachi Group.',
     items: [
-      { doc: 'sk', label: 'Ministry of Law decree and notarial deed', value: 'AHU-0091903.AH.01.01.<wbr>TAHUN 2025', text: 'Decree of the Minister of Law approving the establishment of PT Tantra Hachi Group, issued 24 October 2025. It is based on Deed Number 190 of 23 October 2025, drawn up by notary Gufi Laura Patricia, S.H., M.Kn.', alt: 'First page of the Minister of Law decree approving the establishment of PT Tantra Hachi Group', note: 'First page, in Indonesian.' },
-      { doc: 'nib', label: 'Business Identification Number (NIB)', value: '2710250030682', text: 'Risk-based business licence in the name of PT Tantra Hachi Group. Issued 27 October 2025, first amended 28 October 2025.', alt: 'First page of the NIB in the name of PT Tantra Hachi Group', note: 'First page, in Indonesian.' },
-      { doc: 'cert', label: 'Customs expert (Ahli Kepabeanan)', value: 'Dhio Tantra, President Director', text: 'Passed the customs expert certification exam of the Customs and Excise Training Centre, Ministry of Finance, on 24 October 2024. Exam topics: goods classification under the Indonesian customs tariff (BTKI), customs value and state revenue, import and export procedures, and customs prohibitions, restrictions and facilities.', alt: 'Customs expert certificate in the name of Dhio Tantra, marked as passed', note: 'Certificate number, QR code, registration number and birth details are blurred on purpose.' },
+      { doc: 'sk', label: 'Ministry of Law decree', value: 'AHU-0091903.AH.01.01.<wbr>TAHUN&nbsp;2025', text: 'Decree of the Minister of Law approving the establishment of PT Tantra Hachi Group, issued 24 October 2025. It is based on Deed Number 190 of 23 October 2025, drawn up by notary Gufi Laura Patricia, S.H., M.Kn.', alt: 'First page of the Minister of Law decree approving the establishment of PT Tantra Hachi Group', note: 'First page of 2, in Indonesian.' },
+      { doc: 'nib', label: 'Business Identification Number (NIB)', value: '2710250030682', text: 'Risk-based business licence in the name of PT Tantra Hachi Group. Issued 27 October 2025, first amended 28 October 2025.', alt: 'First page of the NIB in the name of PT Tantra Hachi Group', note: 'First page of 3, in Indonesian. Our contact email is now tantrahachigroup@tachi.group.' },
       { doc: 'npwp', label: 'Tax number (NPWP)', value: '1000 0000 0649 1734', text: 'Registered on 27 October 2025 at the Bekasi Utara tax office (KPP Pratama).', alt: 'NPWP tax card in the name of Tantra Hachi Group', note: 'Front of the card, in Indonesian.' },
+      { doc: 'cert', label: 'Customs expert (Ahli Kepabeanan)', value: 'Dhio Tantra, President Director', text: 'Passed the customs expert certification exam of the Customs and Excise Training Centre, Ministry of Finance, on 24 October 2024. Exam topics: goods classification under the Indonesian customs tariff (BTKI), customs value and state revenue, import and export procedures, and customs prohibitions, restrictions and facilities.', alt: 'Customs expert certificate in the name of Dhio Tantra, marked as passed', note: 'Certificate number, QR code, registration number, birth details and the signing official’s staff number are covered on purpose.' },
     ],
-    open: 'Open full size in a new tab',
+    overview: 'Document list',
+    open: 'Open PDF in a new tab',
+    copy: 'Copy number',
+    copied: 'Number copied',
+    ask: {
+      closing: 'Need the full documents?',
+      hint: 'Include your company name and the documents you need.',
+      cta: 'Request full documents',
+      wa: 'Hello Tachi Group, I would like to request the company documents of PT Tantra Hachi Group. My company is: ',
+    },
   },
   // Company profile slide 7.
   org: {
