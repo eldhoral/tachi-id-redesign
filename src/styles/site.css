@@ -30,12 +30,13 @@ a{color:inherit}
 .brand span{line-height:1.1}
 .brand small{display:block;margin-top:4px;font-size:.7em;letter-spacing:0}
 .hero header nav,.hero .tools{display:flex;gap:32px}
-/* small laptops: the menu takes the room it needs, so it stays on one line */
-@media (min-width:901px) and (max-width:1439px){
+/* laptops: the menu takes the room it needs, so it stays on one line */
+@media (min-width:901px) and (max-width:1799px){
   .hero header{grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px)}
   .hero header nav,.hero .tools{gap:24px}
 }
-@media (min-width:901px) and (max-width:1100px){.hero header{font-size:18px}}
+@media (min-width:901px) and (max-width:1180px){.hero header{font-size:18px}}
+@media (min-width:901px) and (max-width:1023px){.hero header{font-size:16px}.hero header nav,.hero .tools{gap:16px}}
 .lang [aria-current],.hero header nav [aria-current]{text-decoration:underline;text-underline-offset:6px}
 .hero .lead{margin:0;font-size:clamp(26px,2.6vw,38px);line-height:1.12;letter-spacing:-.025em;max-width:19ch;text-wrap:pretty}
 .hero .huge{margin:auto 0 0;padding-left:30px;font-size:31vw;transform:translateY(14%)}
@@ -131,6 +132,22 @@ a{color:inherit}
 .legal figure{margin:0}
 .legal figure img{display:block;width:100%;height:auto;outline:1px solid #D4D4D4}
 .legal figcaption{margin-top:12px;font-size:16px;color:#5F5F5F}
+
+/* organisation page: the director on top, one box per manager below, joined by lines */
+.org{--line:1.5px solid #8A8A8A;padding-top:96px;padding-bottom:120px}
+.org ul{list-style:none;margin:0;padding:0}
+.org-box{margin:0;padding:24px;background:#FFFFFF;display:flex;flex-direction:column;gap:8px;font-size:18px;line-height:1.3}
+.org-box strong{font-size:clamp(24px,2vw,30px);font-weight:400;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.org-head{background:var(--ac);color:var(--on);max-width:420px;margin:0 auto}
+.org-head strong{font-size:clamp(32px,3vw,44px)}
+.org .org-team{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.org-team li{position:relative;display:grid;padding-top:48px}
+.org-team::before,.org-team li::before,.org-team li::after{content:"";position:absolute}
+.org-team::before{left:50%;top:-48px;height:48px;border-left:var(--line)}
+.org-team li::before{left:50%;top:0;height:48px;border-left:var(--line)}
+.org-team li::after{left:0;right:-16px;top:0;border-top:var(--line)}
+.org-team li:first-child::after{left:50%}
+.org-team li:last-child::after{right:50%}
 
 /* photo gallery: single photos set the row height, the big and wide ones fill their cells */
 .gallery{background:var(--ac);color:var(--on);margin-top:120px;padding:120px 0 140px}
@@ -294,6 +311,15 @@ a{color:inherit}
   .legal{padding-top:32px;padding-bottom:72px}
   .legal article{grid-template-columns:minmax(0,1fr);gap:28px;padding:32px 0}
   .legal p{font-size:18px}
+  /* phones: managers stack under the director, hung from one line on the left */
+  .org{padding-top:40px;padding-bottom:72px}
+  .org-head{max-width:none}
+  .org .org-team{grid-template-columns:minmax(0,1fr);gap:0;margin-top:0;padding-left:40px}
+  .org-team::before{content:none}
+  .org-team li{padding-top:16px}
+  .org-team li::before{left:-24px;top:0;height:100%}
+  .org-team li:last-child::before{height:calc(50% + 8px)}
+  .org-team li::after,.org-team li:first-child::after,.org-team li:last-child::after{left:-24px;right:100%;top:calc(50% + 8px)}
   .vision{padding:72px 0}
   .vision .pad{grid-template-columns:minmax(0,1fr);gap:28px}
   .vision h2~h2{margin-top:44px}

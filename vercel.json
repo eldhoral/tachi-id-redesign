@@ -13,8 +13,6 @@
     { "source": "/tentang-kami/", "destination": "/", "permanent": true },
     { "source": "/brand-identity", "destination": "/", "permanent": true },
     { "source": "/brand-identity/", "destination": "/", "permanent": true },
-    { "source": "/struktur-organisasi", "destination": "/", "permanent": true },
-    { "source": "/struktur-organisasi/", "destination": "/", "permanent": true },
     { "source": "/2025/10/28/hello-world/", "destination": "/", "permanent": true },
     { "source": "/category/:path*", "destination": "/", "permanent": true },
     { "source": "/category/:path*/", "destination": "/", "permanent": true },

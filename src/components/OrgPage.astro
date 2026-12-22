@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import TopBar from './TopBar.astro';
+import SiteFooter from './SiteFooter.astro';
+import { copy, wa, orgHref, PHONE_DISPLAY, EMAIL, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = copy[lang];
+const o = t.org;
+const home = lang === 'id' ? '/' : '/en/';
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Tachi Group', item: new URL(home, Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: o.title, item: new URL(orgHref(lang), Astro.site).href },
+  ],
+}];
+---
+<Base lang={lang} title={o.metaTitle} description={o.metaDescription} alternates={{ id: orgHref('id'), en: orgHref('en') }} schema={schema}>
+  <div class="k">
+    <a class="skip" href="#main">{t.skip}</a>
+
+    <section class="hero unit-hero">
+      <TopBar lang={lang} home={home} alt={orgHref(lang === 'id' ? 'en' : 'id')} />
+      <div class="pad" style="margin-top: 88px">
+        <nav aria-label={t.unitPage.crumbs} class="crumbs">
+          <a href={home} class="plain">Tachi Group</a> / <span aria-current="page">{o.title}</span>
+        </nav>
+        <h1 class="unit-h1">{o.title}</h1>
+        <p class="lead">{o.lead}</p>
+      </div>
+    </section>
+
+    <main id="main">
+      <div class="pad org">
+        <ul role="list">
+          <li>
+            <p class="org-box org-head"><span>{o.head.role}</span> <strong>{o.head.name}</strong></p>
+            <ul role="list" class="org-team">
+              {o.team.map((p) => (
+                <li><p class="org-box"><span>{p.role}</span> <strong>{p.name}</strong></p></li>
+              ))}
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <section id="kontak" class="inset contact">
+        <div class="pad">
+          <h2 class="state" style="font-size: clamp(48px, 6.4vw, 96px); line-height: .98; max-width: 14ch">{t.cta}</h2>
+          <div class="line">
+            <a href={wa()} class="ul tap" style="font-size: 32px" data-wa="group:contact">{PHONE_DISPLAY}</a>
+            <a href={`mailto:${EMAIL}`} class="plain tap">{EMAIL}</a>
+            <span>{t.address}</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <SiteFooter lang={lang} home={home} />
+  </div>
+</Base>

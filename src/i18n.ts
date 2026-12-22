@@ -15,7 +15,7 @@ const id = {
       'Tachi Group menaungi Tachi Logistics, Tachi Ads, Tachi Tech, dan Tachi Garage. Kirim satu pesan WhatsApp, kami teruskan ke tim yang menangani kebutuhan Anda.',
   },
   skip: 'Langsung ke konten',
-  nav: { label: 'Utama', footer: 'Bawah', units: 'Unit bisnis', services: 'Layanan', legal: 'Legalitas', clients: 'Klien', contact: 'Kontak', cta: 'Chat WhatsApp' },
+  nav: { label: 'Utama', footer: 'Bawah', units: 'Unit bisnis', services: 'Layanan', legal: 'Legalitas', org: 'Organisasi', clients: 'Klien', contact: 'Kontak', cta: 'Chat WhatsApp' },
   heroLead: 'Logistik, periklanan, website, dan mobil bekas dari satu grup. Satu pesan WhatsApp, tim yang tepat membalas.',
   statement: 'Satu kontak untuk logistik, periklanan, website, dan kendaraan.',
   slides: { label: 'Foto unit bisnis', prev: 'Foto sebelumnya', next: 'Foto berikutnya' },
@@ -115,10 +115,24 @@ const id = {
     items: [
       { doc: 'sk', label: 'SK Kemenkumham dan akta notaris', value: 'AHU-0091903.AH.01.01.<wbr>TAHUN 2025', text: 'Keputusan Menteri Hukum tentang pengesahan pendirian PT Tantra Hachi Group, ditetapkan 24 Oktober 2025. Dasarnya Akta Nomor 190 tanggal 23 Oktober 2025 yang dibuat oleh Notaris Gufi Laura Patricia, S.H., M.Kn.', alt: 'Halaman pertama SK Menteri Hukum tentang pengesahan pendirian PT Tantra Hachi Group', note: 'Halaman pertama.' },
       { doc: 'nib', label: 'Nomor Induk Berusaha (NIB)', value: '2710250030682', text: 'Perizinan Berusaha Berbasis Risiko atas nama PT Tantra Hachi Group. Terbit 27 Oktober 2025, perubahan pertama 28 Oktober 2025.', alt: 'Halaman pertama NIB atas nama PT Tantra Hachi Group', note: 'Halaman pertama.' },
-      { doc: 'cert', label: 'Ahli Kepabeanan', value: 'Dhio Tantra, Direktur', text: 'Lulus Ujian Sertifikasi Ahli Kepabeanan dari Pusdiklat Bea dan Cukai, Kementerian Keuangan, pada 24 Oktober 2024. Materi ujian: klasifikasi barang berdasarkan BTKI, nilai pabean dan penerimaan negara, prosedur impor dan ekspor, serta larangan, pembatasan, dan fasilitas kepabeanan.', alt: 'Sertifikat Ahli Kepabeanan atas nama Dhio Tantra, dinyatakan lulus', note: 'Nomor sertifikat, kode QR, NPP, dan data kelahiran sengaja disamarkan.' },
+      { doc: 'cert', label: 'Ahli Kepabeanan', value: 'Dhio Tantra, Direktur Utama', text: 'Lulus Ujian Sertifikasi Ahli Kepabeanan dari Pusdiklat Bea dan Cukai, Kementerian Keuangan, pada 24 Oktober 2024. Materi ujian: klasifikasi barang berdasarkan BTKI, nilai pabean dan penerimaan negara, prosedur impor dan ekspor, serta larangan, pembatasan, dan fasilitas kepabeanan.', alt: 'Sertifikat Ahli Kepabeanan atas nama Dhio Tantra, dinyatakan lulus', note: 'Nomor sertifikat, kode QR, NPP, dan data kelahiran sengaja disamarkan.' },
       { doc: 'npwp', label: 'NPWP', value: '1000 0000 0649 1734', text: 'Terdaftar 27 Oktober 2025 di KPP Pratama Bekasi Utara.', alt: 'Kartu NPWP atas nama Tantra Hachi Group', note: 'Sisi depan kartu.' },
     ],
     open: 'Buka gambar ukuran penuh',
+  },
+  // Company profile slide 7.
+  org: {
+    metaTitle: 'Struktur Organisasi PT Tantra Hachi Group | Tachi Group',
+    metaDescription: 'Struktur organisasi PT Tantra Hachi Group: Direktur Utama serta manajer operasional, keuangan, SDM, dan pemasaran.',
+    title: 'Struktur organisasi',
+    lead: 'Direktur Utama dan empat manajer PT Tantra Hachi Group.',
+    head: { role: 'Direktur Utama', name: 'Dhio Tantra' },
+    team: [
+      { role: 'Manajer Operasional', name: 'Lusiana' },
+      { role: 'Manajer Keuangan', name: 'Ghofar Izah' },
+      { role: 'Manajer SDM', name: 'Elman Afkani' },
+      { role: 'Manajer Pemasaran', name: 'Eldho Rizcky Al Risyad' },
+    ],
   },
   cta: 'Ceritakan kebutuhan Anda. Tim yang tepat akan membalas.',
   address: 'Jl. Perum Villa Indah Permai Blok E6 No.33, Kota Bekasi 17121',
@@ -262,7 +276,7 @@ const en: typeof id = {
       'Tachi Group runs Tachi Logistics, Tachi Ads, Tachi Tech and Tachi Garage. Send one WhatsApp message and we pass it to the team that handles your request.',
   },
   skip: 'Skip to content',
-  nav: { label: 'Main', footer: 'Footer', units: 'Business units', services: 'Services', legal: 'Legality', clients: 'Clients', contact: 'Contact', cta: 'Chat on WhatsApp' },
+  nav: { label: 'Main', footer: 'Footer', units: 'Business units', services: 'Services', legal: 'Legality', org: 'Organisation', clients: 'Clients', contact: 'Contact', cta: 'Chat on WhatsApp' },
   heroLead: 'Logistics, advertising, websites and used cars from one group. One WhatsApp message, and the right team replies.',
   statement: 'One contact for logistics, advertising, websites and vehicles.',
   slides: { label: 'Business unit photos', prev: 'Previous photo', next: 'Next photo' },
@@ -362,10 +376,24 @@ const en: typeof id = {
     items: [
       { doc: 'sk', label: 'Ministry of Law decree and notarial deed', value: 'AHU-0091903.AH.01.01.<wbr>TAHUN 2025', text: 'Decree of the Minister of Law approving the establishment of PT Tantra Hachi Group, issued 24 October 2025. It is based on Deed Number 190 of 23 October 2025, drawn up by notary Gufi Laura Patricia, S.H., M.Kn.', alt: 'First page of the Minister of Law decree approving the establishment of PT Tantra Hachi Group', note: 'First page, in Indonesian.' },
       { doc: 'nib', label: 'Business Identification Number (NIB)', value: '2710250030682', text: 'Risk based business licence in the name of PT Tantra Hachi Group. Issued 27 October 2025, first amended 28 October 2025.', alt: 'First page of the NIB in the name of PT Tantra Hachi Group', note: 'First page, in Indonesian.' },
-      { doc: 'cert', label: 'Customs expert (Ahli Kepabeanan)', value: 'Dhio Tantra, Director', text: 'Passed the customs expert certification exam of the Customs and Excise Training Centre, Ministry of Finance, on 24 October 2024. Exam topics: goods classification under the Indonesian customs tariff (BTKI), customs value and state revenue, import and export procedures, and customs prohibitions, restrictions and facilities.', alt: 'Customs expert certificate in the name of Dhio Tantra, marked as passed', note: 'Certificate number, QR code, registration number and birth details are blurred on purpose.' },
+      { doc: 'cert', label: 'Customs expert (Ahli Kepabeanan)', value: 'Dhio Tantra, President Director', text: 'Passed the customs expert certification exam of the Customs and Excise Training Centre, Ministry of Finance, on 24 October 2024. Exam topics: goods classification under the Indonesian customs tariff (BTKI), customs value and state revenue, import and export procedures, and customs prohibitions, restrictions and facilities.', alt: 'Customs expert certificate in the name of Dhio Tantra, marked as passed', note: 'Certificate number, QR code, registration number and birth details are blurred on purpose.' },
       { doc: 'npwp', label: 'Tax number (NPWP)', value: '1000 0000 0649 1734', text: 'Registered on 27 October 2025 at the Bekasi Utara tax office (KPP Pratama).', alt: 'NPWP tax card in the name of Tantra Hachi Group', note: 'Front of the card, in Indonesian.' },
     ],
     open: 'Open the full size image',
+  },
+  // Company profile slide 7.
+  org: {
+    metaTitle: 'Organisation Structure of PT Tantra Hachi Group | Tachi Group',
+    metaDescription: 'Organisation structure of PT Tantra Hachi Group: the President Director and the operations, finance, human resources and marketing managers.',
+    title: 'Organisation structure',
+    lead: 'The President Director and four managers of PT Tantra Hachi Group.',
+    head: { role: 'President Director', name: 'Dhio Tantra' },
+    team: [
+      { role: 'Operations Manager', name: 'Lusiana' },
+      { role: 'Finance Manager', name: 'Ghofar Izah' },
+      { role: 'Human Resources Manager', name: 'Elman Afkani' },
+      { role: 'Marketing Manager', name: 'Eldho Rizcky Al Risyad' },
+    ],
   },
   cta: 'Tell us what you need. The right team will reply.',
   address: 'Jl. Perum Villa Indah Permai Blok E6 No.33, Kota Bekasi 17121',
@@ -504,6 +532,8 @@ const en: typeof id = {
 
 // Path of the legality page in a language.
 export const legalHref = (lang: Lang) => (lang === 'id' ? '/legalitas/' : '/en/legality/');
+// Path of the organisation structure page in a language.
+export const orgHref = (lang: Lang) => (lang === 'id' ? '/struktur-organisasi/' : '/en/organisation-structure/');
 
 export const copy = { id, en };
 

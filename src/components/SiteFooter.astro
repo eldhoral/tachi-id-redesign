@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { copy, wa, legalHref, type Lang } from '../i18n';
+import { copy, wa, legalHref, orgHref, type Lang } from '../i18n';
 import mark from '../assets/tachi-mark.png';
 
 interface Props {
@@ -24,6 +24,7 @@ const t = copy[lang];
       <a href={`${home}#layanan`} class="plain">{t.nav.services}</a>
       <a href={`${home}#klien`} class="plain">{t.nav.clients}</a>
       <a href={legalHref(lang)} class="plain">{t.nav.legal}</a>
+      <a href={orgHref(lang)} class="plain">{t.nav.org}</a>
       <a href={`${home}#kontak`} class="plain">{t.nav.contact}</a>
     </nav>
   </div>

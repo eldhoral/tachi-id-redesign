@@ -1,5 +1,5 @@
 # Old WordPress URLs (www.tachi.id sitemap, October 2026) -> the matching new page or section.
-# /ads/ and /foodworks/ need no rule: the new unit pages live at the same paths.
+# /ads/, /foodworks/ and /struktur-organisasi/ need no rule: the new pages live at the same paths.
 # www -> apex is a Cloudflare Redirect Rule (see README), because static assets are
 # served before the Worker runs.
 /logistic       /logistics/  301
@@ -14,8 +14,6 @@
 /tentang-kami/  /          301
 /brand-identity           /   301
 /brand-identity/          /   301
-/struktur-organisasi      /   301
-/struktur-organisasi/     /   301
 /2025/10/28/hello-world/  /   301
 /category/*               /   301
 /feed/                    /   301

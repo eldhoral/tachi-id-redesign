@@ -70,4 +70,14 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/legalitas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/legality/"/>
   </url>
+  <url>
+    <loc>https://tachi.group/struktur-organisasi/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/struktur-organisasi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/organisation-structure/"/>
+  </url>
+  <url>
+    <loc>https://tachi.group/en/organisation-structure/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/struktur-organisasi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/organisation-structure/"/>
+  </url>
 </urlset>
