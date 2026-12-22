@@ -46,7 +46,10 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
 <div class="k">
   <a class="skip" href="#main">{t.skip}</a>
 
-  <section class="hero" id="top">
+  <section class="hero film" id="top" data-reel>
+    <video muted playsinline loop preload="none" poster="/video/hero-poster.webp" aria-hidden="true">
+      <source src="/video/hero.mp4" type="video/mp4" />
+    </video>
     <TopBar lang={lang} home="" alt={lang === 'id' ? '/en/' : '/'} />
     <div class="pad two intro">
       <span aria-hidden="true" class="hide-sm"></span>
@@ -59,6 +62,7 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
       </div>
     </div>
     <h1 class="huge"><span>Tachi</span><small>Group</small></h1>
+    <button type="button" class="reel-toggle" data-reel-toggle data-play={t.reel.play} data-pause={t.reel.pause}>{t.reel.play}</button>
   </section>
 
   <main id="main">
@@ -294,13 +298,12 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
     stage.addEventListener('pointercancel', (e) => e.pointerId === id && release(false));
   }
 
-  // Video band: plays only while on screen, never on reduced motion or data saver unless the
-  // visitor presses play, and always has a pause button (moving content must be stoppable).
-  const reel = document.querySelector<HTMLElement>('[data-reel]');
-  if (reel) {
+  // Hero and video band: each plays only while on screen, never on reduced motion or data saver
+  // unless the visitor presses play, and has a pause button (moving content must be stoppable).
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach((reel) => {
     const video = reel.querySelector('video')!;
     const toggle = reel.querySelector<HTMLButtonElement>('[data-reel-toggle]')!;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     let wanted = !(matchMedia('(prefers-reduced-motion: reduce)').matches || saveData);
     const label = () => (toggle.textContent = video.paused ? toggle.dataset.play! : toggle.dataset.pause!);
     video.addEventListener('play', label);
@@ -310,13 +313,13 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
       if (wanted) video.play().catch(() => {});
       else video.pause();
     });
-    // Poster too waits until the band is near, so the first screen loads nothing of the video.
-    new IntersectionObserver(([e], obs) => {
+    // The band's poster too waits until it is near, so the first screen loads nothing of that video.
+    if (video.dataset.poster) new IntersectionObserver(([e], obs) => {
       if (e.isIntersecting) { video.poster = video.dataset.poster!; obs.disconnect(); }
     }, { rootMargin: '600px 0px' }).observe(reel);
     new IntersectionObserver(([e]) => {
       if (e.isIntersecting && wanted) video.play().catch(() => {});
       else video.pause();
     }, { threshold: 0.25 }).observe(reel);
-  }
+  });
 </script>
