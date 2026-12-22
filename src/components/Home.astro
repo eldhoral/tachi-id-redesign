@@ -83,7 +83,12 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
 
     <section class="inset dark">
       <div class="pad">
-        <h2 class="state" style="max-width: 17ch">{t.dark.title}</h2>
+        <div class="two">
+          <h2 class="state" style="max-width: 17ch">{t.dark.title}</h2>
+          <div class="tile logo wide" data-reveal>
+            <Picture src={logisticsPhotos.dock} alt={t.units.alt.logistics.dock} formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 50vw" />
+          </div>
+        </div>
         <div class="stats">
           <div>
             <p class="stat-label">{t.dark.unitsLabel}</p>
