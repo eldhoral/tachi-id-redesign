@@ -32,18 +32,19 @@ const id = {
     reach: 'Domestik & internasional',
     clients: 'Perusahaan yang sudah bekerja dengan unit kami',
   },
-  // From the Tachi Logistics company profile, slide 3. It is that unit's vision, not the group's.
+  // Vision: the group vision recorded in PRODUCT.md. Mission: drafted from the five group values there
+  // (integrity, customer focus, speed, collaboration, innovation, in that order).
   vision: {
-    unit: 'Tachi Logistics',
+    unit: 'Tachi Group',
     title: 'Visi',
-    text: 'Menjadi perusahaan logistik yang unggul, inovatif, dan berkelanjutan, dengan jaringan distribusi terintegrasi di Indonesia dan ke mancanegara.',
+    text: 'Menjadi perusahaan holding nasional yang unggul, inovatif, dan berkelanjutan, dengan jaringan distribusi terintegrasi di seluruh Indonesia.',
     missionTitle: 'Misi',
     mission: [
-      'Mengirim barang pelanggan dengan cepat, aman, dan efisien.',
-      'Membangun kerja sama jangka panjang dengan setiap pelanggan.',
-      'Melatih tim yang profesional di setiap lini operasional.',
-      'Memakai sistem digital dari pemesanan sampai pelacakan kiriman.',
-      'Menjalankan operasional yang ramah lingkungan dan berkelanjutan.',
+      'Menyampaikan harga, kondisi, dan perkembangan pekerjaan apa adanya.',
+      'Memberi setiap pelanggan satu kontak ke tim yang tepat.',
+      'Menanggapi dan mengerjakan kebutuhan pelanggan dengan cepat.',
+      'Menyatukan keahlian semua unit untuk kebutuhan yang lebih luas.',
+      'Mengembangkan layanan dan unit usaha baru dengan teknologi.',
     ],
   },
   services: {
@@ -264,18 +265,19 @@ const en: typeof id = {
     reach: 'Domestic & international',
     clients: 'Companies that already work with our units',
   },
-  // From the Tachi Logistics company profile, slide 3. It is that unit's vision, not the group's.
+  // Vision: the group vision recorded in PRODUCT.md. Mission: drafted from the five group values there
+  // (integrity, customer focus, speed, collaboration, innovation, in that order).
   vision: {
-    unit: 'Tachi Logistics',
+    unit: 'Tachi Group',
     title: 'Vision',
-    text: 'To be a leading, innovative and sustainable logistics company, with an integrated distribution network in Indonesia and abroad.',
+    text: 'To be a leading, innovative and sustainable national holding company, with an integrated distribution network across Indonesia.',
     missionTitle: 'Mission',
     mission: [
-      'Deliver customers’ goods quickly, safely and efficiently.',
-      'Build long term partnerships with every customer.',
-      'Train a professional team in every line of operations.',
-      'Use digital systems from booking to shipment tracking.',
-      'Run operations that are sustainable and kind to the environment.',
+      'Be open about prices, conditions and progress on every job.',
+      'Give every customer one contact who connects them to the right team.',
+      'Respond to and deliver what customers need quickly.',
+      'Combine the skills of every unit to meet wider needs.',
+      'Develop new services and business units with technology.',
     ],
   },
   services: {

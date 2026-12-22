@@ -109,7 +109,7 @@ a{color:inherit}
 .vision{padding:120px 0}
 .vision .two+.two{margin-top:96px}
 .vision sup{font-size:20px;letter-spacing:0;vertical-align:top;margin-left:10px}
-.vision-text{margin:0;font-size:clamp(28px,3vw,44px);line-height:1.15;letter-spacing:-.03em;text-wrap:pretty}
+.vision-text{margin:0;font-size:clamp(28px,3vw,44px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
 .vision ul{list-style:none;margin:0;padding:0;font-size:26px;letter-spacing:-.02em;text-wrap:balance}
 
 /* photo gallery: single photos set the row height, the big and wide ones fill their cells */
