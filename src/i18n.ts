@@ -105,7 +105,7 @@ const id = {
     ship: ['Kirim ke seluruh Indonesia', 'dan ke luar negeri'],
   },
   reel: { label: 'Video truk di jalan tol Indonesia, dengan rute dari Sabang sampai Merauke', play: 'Putar video', pause: 'Jeda video' },
-  // Company profile slides 8 and 9, plus the SK and NIB documents (first pages only, QR codes blurred).
+  // Company profile slides 8 and 9, plus the SK and NIB documents (first pages only).
   // The customs certificate belongs to the director personally, so the copy names the holder.
   legal: {
     metaTitle: 'Legalitas dan Sertifikasi PT Tantra Hachi Group | Tachi Group',
@@ -113,8 +113,8 @@ const id = {
     title: 'Legalitas',
     lead: 'Dokumen perusahaan dan sertifikasi PT Tantra Hachi Group.',
     items: [
-      { doc: 'sk', label: 'SK Kemenkumham dan akta notaris', value: 'AHU-0091903.AH.01.01.<wbr>TAHUN 2025', text: 'Keputusan Menteri Hukum tentang pengesahan pendirian PT Tantra Hachi Group, ditetapkan 24 Oktober 2025. Dasarnya Akta Nomor 190 tanggal 23 Oktober 2025 yang dibuat oleh Notaris Gufi Laura Patricia, S.H., M.Kn.', alt: 'Halaman pertama SK Menteri Hukum tentang pengesahan pendirian PT Tantra Hachi Group', note: 'Halaman pertama. Kode QR sengaja disamarkan.' },
-      { doc: 'nib', label: 'Nomor Induk Berusaha (NIB)', value: '2710250030682', text: 'Perizinan Berusaha Berbasis Risiko atas nama PT Tantra Hachi Group. Terbit 27 Oktober 2025, perubahan pertama 28 Oktober 2025.', alt: 'Halaman pertama NIB atas nama PT Tantra Hachi Group', note: 'Halaman pertama. Kode QR sengaja disamarkan.' },
+      { doc: 'sk', label: 'SK Kemenkumham dan akta notaris', value: 'AHU-0091903.AH.01.01.<wbr>TAHUN 2025', text: 'Keputusan Menteri Hukum tentang pengesahan pendirian PT Tantra Hachi Group, ditetapkan 24 Oktober 2025. Dasarnya Akta Nomor 190 tanggal 23 Oktober 2025 yang dibuat oleh Notaris Gufi Laura Patricia, S.H., M.Kn.', alt: 'Halaman pertama SK Menteri Hukum tentang pengesahan pendirian PT Tantra Hachi Group', note: 'Halaman pertama.' },
+      { doc: 'nib', label: 'Nomor Induk Berusaha (NIB)', value: '2710250030682', text: 'Perizinan Berusaha Berbasis Risiko atas nama PT Tantra Hachi Group. Terbit 27 Oktober 2025, perubahan pertama 28 Oktober 2025.', alt: 'Halaman pertama NIB atas nama PT Tantra Hachi Group', note: 'Halaman pertama.' },
       { doc: 'cert', label: 'Ahli Kepabeanan', value: 'Dhio Tantra, Direktur', text: 'Lulus Ujian Sertifikasi Ahli Kepabeanan dari Pusdiklat Bea dan Cukai, Kementerian Keuangan, pada 24 Oktober 2024. Materi ujian: klasifikasi barang berdasarkan BTKI, nilai pabean dan penerimaan negara, prosedur impor dan ekspor, serta larangan, pembatasan, dan fasilitas kepabeanan.', alt: 'Sertifikat Ahli Kepabeanan atas nama Dhio Tantra, dinyatakan lulus', note: 'Nomor sertifikat, kode QR, NPP, dan data kelahiran sengaja disamarkan.' },
       { label: 'NPWP', value: '1000 0000 0649 1734', text: 'Terdaftar 27 Oktober 2025 di KPP Pratama Bekasi Utara.' },
     ],
@@ -352,7 +352,7 @@ const en: typeof id = {
     ship: ['Ship across Indonesia', 'and overseas'],
   },
   reel: { label: 'Video of trucks on Indonesian toll roads, with a route from Sabang to Merauke', play: 'Play video', pause: 'Pause video' },
-  // Company profile slides 8 and 9, plus the SK and NIB documents (first pages only, QR codes blurred).
+  // Company profile slides 8 and 9, plus the SK and NIB documents (first pages only).
   // The customs certificate belongs to the director personally, so the copy names the holder.
   legal: {
     metaTitle: 'Legality and Certification of PT Tantra Hachi Group | Tachi Group',
@@ -360,8 +360,8 @@ const en: typeof id = {
     title: 'Legality',
     lead: 'Company documents and certification of PT Tantra Hachi Group.',
     items: [
-      { doc: 'sk', label: 'Ministry of Law decree and notarial deed', value: 'AHU-0091903.AH.01.01.<wbr>TAHUN 2025', text: 'Decree of the Minister of Law approving the establishment of PT Tantra Hachi Group, issued 24 October 2025. It is based on Deed Number 190 of 23 October 2025, drawn up by notary Gufi Laura Patricia, S.H., M.Kn.', alt: 'First page of the Minister of Law decree approving the establishment of PT Tantra Hachi Group', note: 'First page, in Indonesian. The QR code is blurred on purpose.' },
-      { doc: 'nib', label: 'Business Identification Number (NIB)', value: '2710250030682', text: 'Risk based business licence in the name of PT Tantra Hachi Group. Issued 27 October 2025, first amended 28 October 2025.', alt: 'First page of the NIB in the name of PT Tantra Hachi Group', note: 'First page, in Indonesian. The QR code is blurred on purpose.' },
+      { doc: 'sk', label: 'Ministry of Law decree and notarial deed', value: 'AHU-0091903.AH.01.01.<wbr>TAHUN 2025', text: 'Decree of the Minister of Law approving the establishment of PT Tantra Hachi Group, issued 24 October 2025. It is based on Deed Number 190 of 23 October 2025, drawn up by notary Gufi Laura Patricia, S.H., M.Kn.', alt: 'First page of the Minister of Law decree approving the establishment of PT Tantra Hachi Group', note: 'First page, in Indonesian.' },
+      { doc: 'nib', label: 'Business Identification Number (NIB)', value: '2710250030682', text: 'Risk based business licence in the name of PT Tantra Hachi Group. Issued 27 October 2025, first amended 28 October 2025.', alt: 'First page of the NIB in the name of PT Tantra Hachi Group', note: 'First page, in Indonesian.' },
       { doc: 'cert', label: 'Customs expert (Ahli Kepabeanan)', value: 'Dhio Tantra, Director', text: 'Passed the customs expert certification exam of the Customs and Excise Training Centre, Ministry of Finance, on 24 October 2024. Exam topics: goods classification under the Indonesian customs tariff (BTKI), customs value and state revenue, import and export procedures, and customs prohibitions, restrictions and facilities.', alt: 'Customs expert certificate in the name of Dhio Tantra, marked as passed', note: 'Certificate number, QR code, registration number and birth details are blurred on purpose.' },
       { label: 'Tax number (NPWP)', value: '1000 0000 0649 1734', text: 'Registered on 27 October 2025 at the Bekasi Utara tax office (KPP Pratama).' },
     ],
