@@ -8,14 +8,6 @@ export const EMAIL = 'tantrahachigroup@tachi.group';
 export const wa = (text?: string) =>
   `https://wa.me/${PHONE}` + (text ? `?text=${encodeURIComponent(text)}` : '');
 
-// Same tilt per step in both languages, so it lives outside the copy.
-export const STEP_TILT = [
-  'rotateX(6deg) rotateY(-24deg) rotateZ(-2deg)',
-  'rotateX(-4deg) rotateY(14deg) rotateZ(-8deg)',
-  'rotateX(8deg) rotateY(-10deg) rotateZ(6deg)',
-  'rotateX(0deg) rotateY(0deg) rotateZ(-1deg)',
-];
-
 const id = {
   meta: {
     title: 'Tachi Group | Logistik, periklanan, website, dan mobil bekas dari Bekasi',
@@ -59,16 +51,14 @@ const id = {
     ],
     extras: [['Customs', 'clearance'], ['Produksi', 'kreatif'], ['Mobil bekas', 'terperiksa']],
   },
-  process: {
+  gallery: {
     title: 'Satu pesan, langsung ke tim yang tepat.',
-    prev: 'Langkah sebelumnya',
-    next: 'Langkah berikutnya',
-    steps: [
-      { title: 'Pesan', text: 'Tulis kebutuhan Anda di WhatsApp. Satu kalimat pun cukup.' },
-      { title: 'Pemetaan', text: 'Kami tentukan unit yang menangani: logistik, iklan, website, kendaraan, atau gabungannya.' },
-      { title: 'Tim unit', text: 'Orang dari unit tersebut melanjutkan percakapan dengan Anda.' },
-      { title: 'Kerja jalan', text: 'Anda tetap punya satu kontak dari awal sampai pekerjaan selesai.' },
-    ],
+    alt: {
+      showroom: 'Penjual dan pembeli berjabat tangan di ruang pamer mobil',
+      website: 'Laptop menampilkan halaman depan sebuah website',
+      dimsumMix: 'Aneka dimsum warna-warni di kukusan bambu besar',
+      dimsumBao: 'Pangsit kukus dengan lipatan di atas kukusan bambu',
+    },
   },
   units: {
     title: 'Lima unit, satu manajemen',
@@ -279,16 +269,14 @@ const en: typeof id = {
     ],
     extras: [['Customs', 'clearance'], ['Creative', 'production'], ['Inspected', 'used cars']],
   },
-  process: {
+  gallery: {
     title: 'One message, straight to the right team.',
-    prev: 'Previous step',
-    next: 'Next step',
-    steps: [
-      { title: 'Message', text: 'Write what you need on WhatsApp. One sentence is enough.' },
-      { title: 'Mapping', text: 'We decide which unit handles it: logistics, advertising, websites, vehicles, or a mix.' },
-      { title: 'Unit team', text: 'Someone from that unit picks up the conversation with you.' },
-      { title: 'Work starts', text: 'You keep one contact from the first message until the job is done.' },
-    ],
+    alt: {
+      showroom: 'Salesperson and buyer shaking hands in a car showroom',
+      website: 'A laptop showing the front page of a website',
+      dimsumMix: 'Assorted colourful dim sum in a large bamboo steamer',
+      dimsumBao: 'Pleated steamed dumplings in a bamboo steamer',
+    },
   },
   units: {
     title: 'Five units, one management',

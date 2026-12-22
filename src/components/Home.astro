@@ -1,10 +1,15 @@
 ---
 import { Image, Picture } from 'astro:assets';
-import { copy, wa, STEP_TILT, PHONE_DISPLAY, EMAIL, type Lang } from '../i18n';
+import { copy, wa, PHONE_DISPLAY, EMAIL, type Lang } from '../i18n';
 import sabang from '../assets/photos/balohan-sabang.webp';
 import tugu from '../assets/photos/tugu-0km.webp';
 // Unsplash ptUBOI5QouA (free licence, no credit required).
 import dimsum from '../assets/photos/dimsum.webp';
+// Gallery, Unsplash too: dDX_2W4Sa80, RTdvy9izXvw, D4ciAnhMqlg, 3AchE2SDPQI.
+import showroom from '../assets/photos/showroom.webp';
+import website from '../assets/photos/website.webp';
+import dimsumMix from '../assets/photos/dimsum-mix.webp';
+import dimsumBao from '../assets/photos/dimsum-bao.webp';
 import pertamina from '../assets/clients/pertamina.jpg';
 import siemens from '../assets/clients/siemens.jpg';
 import mayora from '../assets/clients/mayora.jpg';
@@ -24,7 +29,6 @@ import antariksa from '../assets/clients/antariksa.jpg';
 import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
 import { unitPhotos, slugOf as slug, unitHref } from '../unitPhotos';
-import LogisticsPhotos from './LogisticsPhotos.astro';
 import { logisticsPhotos } from '../logisticsPhotos';
 
 interface Props { lang: Lang }
@@ -48,6 +52,18 @@ const slides = [
   { src: dimsum, alt: t.units.alt.dimsum },
   { src: unitPhotos.garage, alt: unitAlt('garage') },
   { src: unitPhotos.tech, alt: unitAlt('tech') },
+];
+
+// Photo gallery, in grid order. `span` makes a photo cover more cells.
+const gallery = [
+  { src: logisticsPhotos.truck, alt: t.units.alt.logistics.truck, span: 'big' },
+  { src: showroom, alt: t.gallery.alt.showroom },
+  { src: dimsumMix, alt: t.gallery.alt.dimsumMix },
+  { src: website, alt: t.gallery.alt.website },
+  { src: logisticsPhotos.warehouse, alt: t.units.alt.logistics.warehouse },
+  { src: logisticsPhotos.loading, alt: t.units.alt.logistics.loading, span: 'wide' },
+  { src: unitPhotos.ads, alt: unitAlt('ads') },
+  { src: dimsumBao, alt: t.gallery.alt.dimsumBao },
 ];
 ---
 <div class="k">
@@ -161,32 +177,16 @@ const slides = [
       </div>
     </section>
 
-    <section class="process" data-process>
-      <div class="pad two" style="align-items: center">
-        <div>
-          <h2 class="state" style="max-width: 11ch">{t.process.title}</h2>
-          <div style="display: flex; gap: 14px; margin-top: 48px; align-items: center">
-            <button type="button" class="navbtn" data-prev aria-label={t.process.prev}>←</button>
-            <button type="button" class="navbtn" data-next aria-label={t.process.next}>→</button>
-            <span style="margin-left: 12px; font-size: 20px" data-label>1 / {t.process.steps.length}</span>
-          </div>
-        </div>
-        <div class="stage">
-          <div class="box" data-box style={`transform:${STEP_TILT[0]}`} aria-live="polite">
-            {t.process.steps.map((s, i) => (
-              <div class="step" data-step={i} data-tf={STEP_TILT[i]} hidden={i !== 0}>
-                <h3>{s.title}</h3>
-                <div><span class="acc n">{i + 1}</span><p>{s.text}</p></div>
-              </div>
-            ))}
-          </div>
+    <section class="gallery">
+      <div class="pad">
+        <h2 class="state" style="max-width: 15ch">{t.gallery.title}</h2>
+        <div class="mosaic">
+          {gallery.map((g) => (
+            <Picture src={g.src} alt={g.alt} formats={['avif']} fallbackFormat="webp" width={1200} widths={[400, 800, 1200]} sizes={g.span ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 50vw, 25vw'} pictureAttributes={{ class: g.span, 'data-reveal': '' }} />
+          ))}
         </div>
       </div>
     </section>
-
-    <div class="inset strip">
-      <LogisticsPhotos lang={lang} show={['loading', 'warehouse', 'truck']} />
-    </div>
 
     <section id="unit" class="units">
       <div class="pad">
@@ -291,52 +291,6 @@ const slides = [
     for (const b of buttons) for (const ev of ['click', 'pointerenter', 'focus']) b.addEventListener(ev, pick);
   }
 
-  // Process carousel: one step at a time, the box tilts per step.
-  const proc = document.querySelector('[data-process]');
-  if (proc) {
-    const box = proc.querySelector<HTMLElement>('[data-box]')!;
-    const label = proc.querySelector<HTMLElement>('[data-label]')!;
-    const steps = [...proc.querySelectorAll<HTMLElement>('[data-step]')];
-    let at = 0;
-    const go = (d: number) => {
-      at = (at + d + steps.length) % steps.length;
-      steps.forEach((s, k) => (s.hidden = k !== at));
-      box.style.transform = steps[at].dataset.tf!;
-      label.textContent = `${at + 1} / ${steps.length}`;
-    };
-    proc.querySelector('[data-prev]')!.addEventListener('click', () => go(-1));
-    proc.querySelector('[data-next]')!.addEventListener('click', () => go(1));
-
-    // Drag the card sideways: it follows the finger with growing resistance, and a long drag or a
-    // quick flick changes step. Vertical drags stay page scroll (touch-action: pan-y fires pointercancel).
-    const stage = proc.querySelector<HTMLElement>('.stage')!;
-    let id: number | null = null, x0 = 0, t0 = 0, dx = 0;
-    const follow = (d: number) => {
-      const r = d / (1 + Math.abs(d) / 240);
-      box.style.transform = `translateX(${r}px) ${steps[at].dataset.tf} rotateY(${r * 0.06}deg)`;
-    };
-    const release = (commit: boolean) => {
-      if (id === null) return;
-      id = null;
-      box.classList.remove('dragging');
-      const v = Math.abs(dx) / (performance.now() - t0);
-      if (commit && (Math.abs(dx) > 80 || (Math.abs(dx) > 12 && v > 0.11))) go(dx < 0 ? 1 : -1);
-      else box.style.transform = steps[at].dataset.tf!;
-    };
-    stage.addEventListener('pointerdown', (e) => {
-      if (id !== null) return; // ignore a second finger mid-drag
-      id = e.pointerId; x0 = e.clientX; t0 = performance.now(); dx = 0;
-      stage.setPointerCapture(id);
-      box.classList.add('dragging');
-    });
-    stage.addEventListener('pointermove', (e) => {
-      if (e.pointerId !== id) return;
-      dx = e.clientX - x0;
-      follow(dx);
-    });
-    stage.addEventListener('pointerup', (e) => e.pointerId === id && release(true));
-    stage.addEventListener('pointercancel', (e) => e.pointerId === id && release(false));
-  }
 
   // Hero and video band: each plays only while on screen, never on reduced motion or data saver
   // unless the visitor presses play, and has a pause button (moving content must be stoppable).

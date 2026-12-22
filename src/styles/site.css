@@ -105,16 +105,16 @@ a{color:inherit}
 .extra:first-child{padding-left:10px}
 .extra:last-child{border-right:0}
 
-/* process */
-.process{background:var(--ac);color:var(--on);margin-top:120px;padding:120px 0 140px}
-.stage{perspective:1400px;display:flex;justify-content:center}
-.box{width:min(100%,520px);aspect-ratio:1/1;background:#1E1E1E;color:#FFFFFF;padding:22px;display:flex;flex-direction:column;transition:transform 600ms var(--ease-in-out);transform-style:preserve-3d;box-shadow:-26px 18px 0 -2px #121212;cursor:grab;user-select:none}
-.box.dragging{transition:none;cursor:grabbing}
-.step{display:flex;flex-direction:column;flex:1}
-.step h3{margin:0;padding-bottom:18px;border-bottom:1px solid #333;font-size:clamp(30px,3vw,44px);font-weight:400;letter-spacing:-.03em}
-.step div{margin-top:auto;display:grid;grid-template-columns:1fr 1.6fr;align-items:end;gap:20px}
-.step .n{font-size:clamp(90px,9vw,130px);line-height:.8;letter-spacing:-.05em}
-.step p{margin:0;font-size:19px;line-height:1.3}
+/* photo gallery: single photos set the row height, the big and wide ones fill their cells */
+.gallery{background:var(--ac);color:var(--on);margin-top:120px;padding:120px 0 140px}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:72px}
+.mosaic picture{position:relative;aspect-ratio:4/3;overflow:hidden}
+.mosaic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mosaic .big{grid-area:span 2/span 2;aspect-ratio:auto}
+.mosaic .wide{grid-column:span 2;aspect-ratio:auto}
+.mosaic .wide img{object-position:50% 75%}
+
+/* carousel buttons */
 .navbtn{width:56px;height:56px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:inherit;font-size:22px;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease}
 
 /* units */
@@ -130,7 +130,6 @@ a{color:inherit}
 .tile{background:#FFFFFF;height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tile>img,.tile picture,.tile picture img{width:100%;height:100%;object-fit:cover}
 .photos{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
-.strip{margin-top:16px}
 .tile.wide{height:auto;aspect-ratio:16/10}
 /* photo carousel: the tile keeps the mark still while the photos scroll under it */
 .track{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -190,9 +189,9 @@ a{color:inherit}
   .navbtn:hover{background:#1E1E1E;color:#FFFFFF;border-color:#1E1E1E}
 }
 
-/* service panel and process step: short blurred crossfade when they appear */
-.panel,.step{transition:opacity 200ms var(--ease-out),filter 200ms var(--ease-out),transform 200ms var(--ease-out)}
-@starting-style{.panel,.step{opacity:0;filter:blur(2px);transform:translateY(4px)}}
+/* service panel: short blurred crossfade when it appears */
+.panel{transition:opacity 200ms var(--ease-out),filter 200ms var(--ease-out),transform 200ms var(--ease-out)}
+@starting-style{.panel{opacity:0;filter:blur(2px);transform:translateY(4px)}}
 
 /* scroll reveals: hidden only when JS can reveal them */
 [data-reveal]{transition:clip-path 700ms var(--ease-in-out)}
@@ -218,9 +217,9 @@ a{color:inherit}
 /* reduced motion: keep the fades, drop the movement */
 @media (prefers-reduced-motion:reduce){
   .intro .lead,.intro .hero-cta{animation:fade 400ms ease both}
-  .box,.navbtn,.hero-cta,.chat,.hero-cta svg,.chat svg,.dock svg{transition:none!important}
-  .panel,.step{transition:opacity 200ms ease}
-  @starting-style{.panel,.step{opacity:0;filter:none;transform:none}}
+  .navbtn,.hero-cta,.chat,.hero-cta svg,.chat svg,.dock svg{transition:none!important}
+  .panel{transition:opacity 200ms ease}
+  @starting-style{.panel{opacity:0;filter:none;transform:none}}
   [data-reveal]{transition:opacity 500ms ease}
   @media (scripting:enabled){
     [data-reveal]:not(.in){opacity:0}
@@ -265,10 +264,9 @@ a{color:inherit}
   .extra{border-right:0!important;border-bottom:1px solid #E2E2E2;padding:28px 0;font-size:32px}
   .extra:last-child{border-bottom:0}
 
-  .process{margin-top:16px;padding:56px 0 72px}
-  .process .two{gap:40px}
-  .stage{perspective:2400px;touch-action:pan-y;padding:0 12px 0 26px}
-  .step p{font-size:17px}
+  .gallery{margin-top:16px;padding:56px 0 72px}
+  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:40px}
+  .mosaic .big,.mosaic .wide{grid-area:auto/span 2;aspect-ratio:16/10}
 
   .units{padding:72px 0 24px}
   .units-title{font-size:48px;margin-bottom:32px}
@@ -282,7 +280,6 @@ a{color:inherit}
   .pair{margin-top:24px}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .photos .tile:last-child:nth-child(odd){grid-column:1/-1}
-  .strip{margin-top:8px}
   .unit-sec .photos{margin-top:32px}
   .photos .logo::after{width:40px;height:40px;background-size:24px auto}
 
