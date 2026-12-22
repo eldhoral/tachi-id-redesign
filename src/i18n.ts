@@ -15,7 +15,7 @@ const id = {
       'Tachi Group menaungi Tachi Logistics, Tachi Ads, Tachi Tech, dan Tachi Garage. Kirim satu pesan WhatsApp, kami teruskan ke tim yang menangani kebutuhan Anda.',
   },
   skip: 'Langsung ke konten',
-  nav: { label: 'Utama', footer: 'Bawah', units: 'Unit bisnis', services: 'Layanan', clients: 'Klien', contact: 'Kontak', cta: 'Chat WhatsApp' },
+  nav: { label: 'Utama', footer: 'Bawah', units: 'Unit bisnis', services: 'Layanan', legal: 'Legalitas', clients: 'Klien', contact: 'Kontak', cta: 'Chat WhatsApp' },
   heroLead: 'Logistik, periklanan, website, dan mobil bekas dari satu grup. Satu pesan WhatsApp, tim yang tepat membalas.',
   statement: 'Satu kontak untuk logistik, periklanan, website, dan kendaraan.',
   slides: { label: 'Foto unit bisnis', prev: 'Foto sebelumnya', next: 'Foto berikutnya' },
@@ -105,6 +105,18 @@ const id = {
     ship: ['Kirim ke seluruh Indonesia', 'dan ke luar negeri'],
   },
   reel: { label: 'Video truk di jalan tol Indonesia, dengan rute dari Sabang sampai Merauke', play: 'Putar video', pause: 'Jeda video' },
+  // Company profile, slides 8 and 9. The certificate belongs to the director personally, so the copy names the holder.
+  legal: {
+    title: 'Legalitas dan sertifikasi',
+    company: 'PT Tantra Hachi Group',
+    items: [
+      { label: 'Nomor Induk Berusaha (NIB)', value: '2710250030682', text: 'Perizinan Berusaha Berbasis Risiko atas nama PT Tantra Hachi Group. Terbit 27 Oktober 2025.' },
+      { label: 'NPWP', value: '1000 0000 0649 1734', text: 'Terdaftar 27 Oktober 2025 di KPP Pratama Bekasi Utara.' },
+      { label: 'Ahli Kepabeanan', value: 'Dhio Tantra, Direktur', text: 'Lulus Ujian Sertifikasi Ahli Kepabeanan dari Pusdiklat Bea dan Cukai, Kementerian Keuangan, pada 24 Oktober 2024. Materi ujian: klasifikasi barang berdasarkan BTKI, nilai pabean dan penerimaan negara, prosedur impor dan ekspor, serta larangan, pembatasan, dan fasilitas kepabeanan.' },
+    ],
+    certAlt: 'Sertifikat Ahli Kepabeanan atas nama Dhio Tantra, dinyatakan lulus',
+    certNote: 'Nomor sertifikat, kode QR, NPP, dan data kelahiran sengaja disamarkan.',
+  },
   cta: 'Ceritakan kebutuhan Anda. Tim yang tepat akan membalas.',
   address: 'Jl. Perum Villa Indah Permai Blok E6 No.33, Kota Bekasi 17121',
   footer: {
@@ -247,7 +259,7 @@ const en: typeof id = {
       'Tachi Group runs Tachi Logistics, Tachi Ads, Tachi Tech and Tachi Garage. Send one WhatsApp message and we pass it to the team that handles your request.',
   },
   skip: 'Skip to content',
-  nav: { label: 'Main', footer: 'Footer', units: 'Business units', services: 'Services', clients: 'Clients', contact: 'Contact', cta: 'Chat on WhatsApp' },
+  nav: { label: 'Main', footer: 'Footer', units: 'Business units', services: 'Services', legal: 'Legality', clients: 'Clients', contact: 'Contact', cta: 'Chat on WhatsApp' },
   heroLead: 'Logistics, advertising, websites and used cars from one group. One WhatsApp message, and the right team replies.',
   statement: 'One contact for logistics, advertising, websites and vehicles.',
   slides: { label: 'Business unit photos', prev: 'Previous photo', next: 'Next photo' },
@@ -337,6 +349,18 @@ const en: typeof id = {
     ship: ['Ship across Indonesia', 'and overseas'],
   },
   reel: { label: 'Video of trucks on Indonesian toll roads, with a route from Sabang to Merauke', play: 'Play video', pause: 'Pause video' },
+  // Company profile, slides 8 and 9. The certificate belongs to the director personally, so the copy names the holder.
+  legal: {
+    title: 'Legality and certification',
+    company: 'PT Tantra Hachi Group',
+    items: [
+      { label: 'Business Identification Number (NIB)', value: '2710250030682', text: 'Risk based business licence in the name of PT Tantra Hachi Group. Issued 27 October 2025.' },
+      { label: 'Tax number (NPWP)', value: '1000 0000 0649 1734', text: 'Registered on 27 October 2025 at the Bekasi Utara tax office (KPP Pratama).' },
+      { label: 'Customs expert (Ahli Kepabeanan)', value: 'Dhio Tantra, Director', text: 'Passed the customs expert certification exam of the Customs and Excise Training Centre, Ministry of Finance, on 24 October 2024. Exam topics: goods classification under the Indonesian customs tariff (BTKI), customs value and state revenue, import and export procedures, and customs prohibitions, restrictions and facilities.' },
+    ],
+    certAlt: 'Customs expert certificate in the name of Dhio Tantra, marked as passed',
+    certNote: 'Certificate number, QR code, registration number and birth details are blurred on purpose.',
+  },
   cta: 'Tell us what you need. The right team will reply.',
   address: 'Jl. Perum Villa Indah Permai Blok E6 No.33, Kota Bekasi 17121',
   footer: {
