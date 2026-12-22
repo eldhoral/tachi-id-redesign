@@ -1,10 +1,10 @@
 import { AbsoluteFill, Easing, OffthreadVideo, Sequence, interpolate, random, staticFile, useCurrentFrame } from 'remotion';
 
-// Home hero background: a 28s seamless loop that alternates Tanjung Priok port, North Jakarta, with
-// the other units. No text, since the page's own copy sits on top. All footage is from Pexels (free
-// licence, no credit required). Port: 3840442 ship and tugs, 3864102 New Priok Container Terminal
-// One, 3058057 from above, 2231802 gantry. Garage 7154208, Foodworks 8094284, Tech 1350205.
-const SHOTS = ['priok-ship', 'garage-handover', 'priok-cranes', 'foodworks-dimsum', 'priok-above', 'tech-website', 'priok-gantry'];
+// Home hero background: a 16s seamless loop that alternates Tanjung Priok port, North Jakarta, with
+// two operating units. Foodworks stays out until it opens. No text, since the page's own copy sits on
+// top. All footage is from Pexels (free licence, no credit required). Port: 3840442 ship and tugs,
+// 3864102 New Priok Container Terminal One. Garage 7154208, Tech 1350205.
+const SHOTS = ['priok-ship', 'garage-handover', 'priok-cranes', 'tech-website'];
 const DUR = 120;
 const CUT = 18; // frames a shot takes to slide in, in slices, over the one before it
 const SLICES = 9;

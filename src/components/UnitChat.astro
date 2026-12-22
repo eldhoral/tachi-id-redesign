@@ -1,0 +1,15 @@
+---
+// Pick a unit, open WhatsApp with that unit's message. Used where the page belongs to no single unit.
+import { copy, LIVE_UNITS, type Lang } from '../i18n';
+import WaButton from './WaButton.astro';
+
+interface Props { lang: Lang; place: 'hero' | 'contact' }
+const { lang, place } = Astro.props;
+const t = copy[lang];
+---
+<div class="choose" role="group" aria-label={t.choose.label}>
+  <p aria-hidden="true">{t.choose.label}</p>
+  <div>
+    {LIVE_UNITS.map((s) => <WaButton text={t.pages[s].wa} place={`${s}:${place}`}>{t.choose[s]}</WaButton>)}
+  </div>
+</div>

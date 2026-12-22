@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { copy, wa, legalHref, orgHref, type Lang } from '../i18n';
 import { unitHref, slugOf } from '../unitPhotos';
+import WaButton from './WaButton.astro';
 import mark from '../assets/tachi-mark.png';
 
 interface Props {
@@ -16,23 +17,24 @@ interface Props {
 const { lang, home, unit = 'group' } = Astro.props;
 const t = copy[lang];
 const waText = Astro.props.waText ?? t.waGroup;
+const name = t.units.items.find((u) => slugOf(u.name) === unit)?.name;
 ---
 <footer class="pad foot">
   <p aria-hidden="true" class="huge acc lockup"><Image src={mark} alt="" width={290} densities={[1, 2]} /><span>Tachi</span><small style="margin-top: .05em">Group</small></p>
   <div class="two foot-row">
     <div>
-      <a href={wa(waText)} class="ul acc tap" style="font-size: 30px" data-wa={`${unit}:footer`}>{t.footer.chat}</a>
+      <WaButton text={waText} place={`${unit}:footer`}>{t.footer.chat}</WaButton>
       <nav aria-label={t.nav.units} class="rows foot-nav foot-units">
         {t.units.items.map((u) => <a href={unitHref(lang, slugOf(u.name))} class="plain">{u.name}</a>)}
       </nav>
     </div>
     <nav aria-label={t.nav.footer} class="rows foot-nav">
       <a href={`${home}#unit`} class="plain">{t.nav.units}</a>
-      <a href={`${home}#layanan`} class="plain">{t.nav.services}</a>
+      <a href={`${home}#layanan`} class="plain">{home ? t.nav.allServices : t.nav.services}</a>
       <a href={`${home}#klien`} class="plain">{t.nav.clients}</a>
       <a href={legalHref(lang)} class="plain">{t.nav.legal}</a>
       <a href={orgHref(lang)} class="plain">{t.nav.org}</a>
-      <a href={`${home}#kontak`} class="plain">{t.nav.contact}</a>
+      <a href="#kontak" class="plain">{t.nav.contact}</a>
     </nav>
   </div>
   <div class="two foot-legal">
@@ -41,7 +43,7 @@ const waText = Astro.props.waText ?? t.waGroup;
 </footer>
 
 <a href={wa(waText)} class="dock" data-dock data-wa={`${unit}:dock`}>
-  <span>{t.units.chat}</span>
+  <span>{name ? t.units.dock(name) : t.nav.cta}</span>
   <svg aria-hidden="true" viewBox="0 0 44 24" width="32" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 12h42M31 1l11 11-11 11"></path></svg>
 </a>
 

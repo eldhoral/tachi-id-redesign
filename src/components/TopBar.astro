@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { copy, wa, legalHref, orgHref, type Lang } from '../i18n';
+import { copy, legalHref, orgHref, type Lang } from '../i18n';
+import WaButton from './WaButton.astro';
 import markWhite from '../assets/tachi-mark-white.png';
 
 interface Props {
@@ -12,32 +13,52 @@ interface Props {
   /** WhatsApp message and click key for the header button. */
   waText?: string;
   unit?: string;
+  /** The page has its own #layanan section, so the menu stays on the page. */
+  ownServices?: boolean;
 }
 
-const { lang, home, alt, unit = 'group' } = Astro.props;
+const { lang, home, alt, unit = 'group', ownServices = home === '' } = Astro.props;
 const t = copy[lang];
 const waText = Astro.props.waText ?? t.waGroup;
 const homeHref = lang === 'id' ? '/' : '/en/';
+const here = Astro.url.pathname;
+const links = [
+  { href: `${home}#unit`, label: t.nav.units, current: unit !== 'group' && ('true' as const) },
+  { href: ownServices ? '#layanan' : `${home}#layanan`, label: ownServices ? t.nav.services : t.nav.allServices },
+  { href: legalHref(lang), label: t.nav.legal, current: here === legalHref(lang) && ('page' as const) },
+  { href: orgHref(lang), label: t.nav.org, current: here === orgHref(lang) && ('page' as const) },
+];
 ---
-<header class="pad two">
+<header class="top" data-top>
   <a href={homeHref} class="brand plain">
     <Image src={markWhite} alt="Tachi Group" height={40} densities={[1, 2, 3]} loading="eager" />
     <span>PT Tantra Hachi Group<small>Stronger Together</small></span>
   </a>
-  <div style="display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap">
-    <nav aria-label={t.nav.label}>
-      <a href={`${home}#unit`} class="plain">{t.nav.units}</a>
-      <a href={`${home}#layanan`} class="plain hide-sm">{t.nav.services}</a>
-      <a href={legalHref(lang)} class="plain hide-sm" aria-current={Astro.url.pathname === legalHref(lang) ? 'page' : undefined}>{t.nav.legal}</a>
-      <a href={orgHref(lang)} class="plain hide-sm" aria-current={Astro.url.pathname === orgHref(lang) ? 'page' : undefined}>{t.nav.org}</a>
-    </nav>
-    <div class="tools">
-      <span class="lang">
-        {lang === 'id'
-          ? <><span aria-current="page">ID</span> / <a href={alt} hreflang="en" lang="en" class="plain">EN</a></>
-          : <><a href={alt} hreflang="id" lang="id" class="plain">ID</a> / <span aria-current="page">EN</span></>}
-      </span>
-      <a href={wa(waText)} class="ul hide-sm" data-wa={`${unit}:nav`}>{t.nav.cta}</a>
-    </div>
+  <nav aria-label={t.nav.label} class="hide-sm">
+    {links.map((l) => <a href={l.href} class="plain" aria-current={l.current || undefined}>{l.label}</a>)}
+  </nav>
+  <div class="tools">
+    <button type="button" class="menu-btn" popovertarget="menu">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8h20M2 16h20"></path></svg>
+      {t.nav.menu}
+    </button>
+    <span class="lang">
+      {lang === 'id'
+        ? <><span aria-current="page">ID</span> / <a href={alt} hreflang="en" lang="en" class="plain">EN</a></>
+        : <><a href={alt} hreflang="id" lang="id" class="plain">ID</a> / <span aria-current="page">EN</span></>}
+    </span>
+    <WaButton text={waText} place={`${unit}:nav`} class="small hide-sm">{t.nav.cta}</WaButton>
   </div>
+  {/* Phones and tablets: a native popover, so Escape, outside taps and focus return come built in. */}
+  <nav id="menu" popover class="menu" aria-label={t.nav.label}>
+    <button type="button" class="menu-btn" popovertarget="menu" popovertargetaction="hide">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4l16 16M20 4L4 20"></path></svg>
+      {t.nav.close}
+    </button>
+    <div class="rows">
+      {links.map((l) => <a href={l.href} class="plain" aria-current={l.current || undefined}>{l.label}</a>)}
+      <a href="#kontak" class="plain">{t.nav.contact}</a>
+    </div>
+    <WaButton text={waText} place={`${unit}:nav`}>{t.nav.cta}</WaButton>
+  </nav>
 </header>

@@ -1,33 +1,29 @@
 ---
 import { Image, Picture } from 'astro:assets';
-import { copy, wa, PHONE_DISPLAY, EMAIL, type Lang } from '../i18n';
+import { copy, wa, legalHref, LIVE_UNITS, type Lang } from '../i18n';
 import sabang from '../assets/photos/balohan-sabang.webp';
 import tugu from '../assets/photos/tugu-0km.webp';
-// Unsplash ptUBOI5QouA (free licence, no credit required).
-import dimsum from '../assets/photos/dimsum.webp';
-// Gallery, Unsplash too: dDX_2W4Sa80, RTdvy9izXvw, D4ciAnhMqlg, 3AchE2SDPQI.
-import showroom from '../assets/photos/showroom.webp';
-import website from '../assets/photos/website.webp';
-import dimsumMix from '../assets/photos/dimsum-mix.webp';
-import dimsumBao from '../assets/photos/dimsum-bao.webp';
-import pertamina from '../assets/clients/pertamina.jpg';
-import siemens from '../assets/clients/siemens.jpg';
-import mayora from '../assets/clients/mayora.jpg';
-import hitachi from '../assets/clients/hitachi.jpg';
-import indorama from '../assets/clients/indorama.jpg';
-import pancaTraktor from '../assets/clients/panca-traktor.jpg';
-import kbn from '../assets/clients/kbn.jpg';
-import samudera from '../assets/clients/samudera.jpg';
-import dimCargo from '../assets/clients/dim-cargo.jpg';
-import samudra from '../assets/clients/samudra.jpg';
-import wook from '../assets/clients/wook.jpg';
-import amtex from '../assets/clients/amtex.jpg';
-import jasaAsiaJaya from '../assets/clients/jasa-asia-jaya.jpg';
-import javaAgro from '../assets/clients/java-agro.jpg';
-import marui from '../assets/clients/marui.jpg';
-import antariksa from '../assets/clients/antariksa.jpg';
+import pertamina from '../assets/clients/pertamina.webp';
+import siemens from '../assets/clients/siemens.webp';
+import mayora from '../assets/clients/mayora.webp';
+import hitachi from '../assets/clients/hitachi.webp';
+import indorama from '../assets/clients/indorama.webp';
+import pancaTraktor from '../assets/clients/panca-traktor.webp';
+import kbn from '../assets/clients/kbn.webp';
+import samudera from '../assets/clients/samudera.webp';
+import dimCargo from '../assets/clients/dim-cargo.webp';
+import samudra from '../assets/clients/samudra.webp';
+import wook from '../assets/clients/wook.webp';
+import amtex from '../assets/clients/amtex.webp';
+import jasaAsiaJaya from '../assets/clients/jasa-asia-jaya.webp';
+import javaAgro from '../assets/clients/java-agro.webp';
+import marui from '../assets/clients/marui.webp';
+import antariksa from '../assets/clients/antariksa.webp';
 import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
+import ContactBlock from './ContactBlock.astro';
+import UnitChat from './UnitChat.astro';
+import WaButton from './WaButton.astro';
 import { unitPhotos, slugOf as slug, unitHref } from '../unitPhotos';
 import { logisticsPhotos } from '../logisticsPhotos';
 
@@ -41,77 +37,66 @@ const clients = [
   [samudra, 'Samudra'], [wook, 'WOOK'], [amtex, 'Amtex'], [jasaAsiaJaya, 'Jasa Asia Jaya'], [javaAgro, 'Java Agro Timber Investama'], [marui, 'PT Marui'], [antariksa, 'PT Antariksa'],
 ] as const;
 
-// Service picker photos: the first four services are Tachi Logistics, the rest use their unit's photo.
-const servicePhotos = [logisticsPhotos.air, logisticsPhotos.racks, logisticsPhotos.van, logisticsPhotos.yard];
+// Service picker, grouped by unit. Names and texts come from the unit pages; Garage's page lists car
+// types there, so it gets one entry of its own. Logistics has a photo per service, the rest use their unit's.
+const logisticsShots = [logisticsPhotos.air, logisticsPhotos.racks, logisticsPhotos.yard, logisticsPhotos.loading, logisticsPhotos.van, logisticsPhotos.warehouse];
+const picker = LIVE_UNITS.map((s) => ({
+  slug: s,
+  name: t.pages[s].name,
+  items: (s === 'garage' ? [t.services.garage] : t.pages[s].services).map((x, i) => ({
+    title: x.title, text: x.text, photo: s === 'logistics' ? logisticsShots[i] : unitPhotos[s],
+  })),
+}));
+const pickerRows = picker.reduce((n, g) => n + 1 + g.items.length, 1);
 const tileSizes = '(max-width: 900px) 100vw, 513px';
-
-// Photo carousel beside the opening statement.
-const unitAlt = (u: string) => t.units.items.find((i) => slug(i.name) === u)!.alt;
-const slides = [
-  { src: logisticsPhotos.sea, alt: t.units.alt.logistics.sea },
-  { src: dimsum, alt: t.units.alt.dimsum },
-  { src: unitPhotos.garage, alt: unitAlt('garage') },
-  { src: unitPhotos.tech, alt: unitAlt('tech') },
-];
-
-// Photo gallery, in grid order. `span` makes a photo cover more cells.
-const gallery = [
-  { src: logisticsPhotos.truck, alt: t.units.alt.logistics.truck, span: 'big' },
-  { src: showroom, alt: t.gallery.alt.showroom },
-  { src: dimsumMix, alt: t.gallery.alt.dimsumMix },
-  { src: website, alt: t.gallery.alt.website },
-  { src: logisticsPhotos.warehouse, alt: t.units.alt.logistics.warehouse },
-  { src: logisticsPhotos.loading, alt: t.units.alt.logistics.loading, span: 'wide' },
-  { src: unitPhotos.ads, alt: unitAlt('ads') },
-  { src: dimsumBao, alt: t.gallery.alt.dimsumBao },
-];
 ---
 <div class="k">
   <a class="skip" href="#main">{t.skip}</a>
 
-  <section class="hero film" id="top" data-reel>
-    <video muted playsinline loop preload="none" poster="/video/units-poster.webp" aria-hidden="true">
-      <source src="/video/units-phone.mp4" type="video/mp4" media="(max-width: 600px)" />
-      <source src="/video/units.mp4" type="video/mp4" />
-    </video>
-    <TopBar lang={lang} home="" alt={lang === 'id' ? '/en/' : '/'} />
-    <div class="pad two intro">
-      <span aria-hidden="true" class="hide-sm"></span>
-      <div>
-        <p class="lead">{t.heroLead}</p>
-        <a href={wa(t.waGroup)} class="hero-cta only-sm" data-wa="group:hero">
-          <span>{t.nav.cta}</span>
-          <svg aria-hidden="true" viewBox="0 0 44 24" width="32" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 12h42M31 1l11 11-11 11"></path></svg>
-        </a>
-      </div>
-    </div>
-    <h1 class="huge"><span>Tachi</span><small>Group</small></h1>
-    <button type="button" class="reel-toggle" data-reel-toggle data-play={t.reel.play} data-pause={t.reel.pause}>{t.reel.play}</button>
-  </section>
+  <TopBar lang={lang} home="" alt={lang === 'id' ? '/en/' : '/'} />
 
   <main id="main">
+    <section class="hero film" id="top" data-reel>
+      <video muted playsinline loop preload="none" poster="/video/units-poster.webp" aria-hidden="true">
+        <source src="/video/units-phone.mp4" type="video/mp4" media="(max-width: 600px)" />
+        <source src="/video/units.mp4" type="video/mp4" />
+      </video>
+      <div class="pad two intro">
+        <span aria-hidden="true" class="hide-sm"></span>
+        <div>
+          <p class="lead">{t.heroLead}</p>
+          <UnitChat lang={lang} place="hero" />
+        </div>
+      </div>
+      <h1 class="huge"><span>Tachi</span>{' '}<small>Group</small></h1>
+      <button type="button" class="reel-toggle" data-reel-toggle data-play={t.reel.play} data-pause={t.reel.pause}>{t.reel.play}</button>
+    </section>
+
     <section id="unit" class="units">
       <div class="pad">
         <h2 class="state units-title">{t.units.title}</h2>
-        {t.units.items.map((u, i) => (
-          <article class="case">
-            <a href={unitHref(lang, slug(u.name))} class="tile" tabindex="-1" aria-hidden="true" data-reveal>
-              <Picture src={unitPhotos[slug(u.name)]} alt="" formats={['avif']} fallbackFormat="webp" width={1026} widths={[400, 800, 1026]} sizes={tileSizes} />
-            </a>
-            <div class="body">
-              <h3><a href={unitHref(lang, slug(u.name))} class="plain">{u.name}</a><sup>{u.tag}</sup></h3>
-              <p>{u.text}</p>
-              <div class="links">
-                <a href={wa(t.pages[slug(u.name)].wa)} class="ul acc tap" data-wa={`${slug(u.name)}:units`}>{u.cta}</a>
-                <a href={unitHref(lang, slug(u.name))} class="ul tap">{t.units.more(u.name)}</a>
+        {t.units.items.map((u) => {
+          const s = slug(u.name);
+          return (
+            <article class="case" data-dock-unit={s} data-dock-text={t.units.dock(u.name)} data-dock-href={wa(t.pages[s].wa)}>
+              <a href={unitHref(lang, s)} class="tile" tabindex="-1" aria-hidden="true" data-reveal>
+                <Picture src={unitPhotos[s]} alt="" formats={['avif']} fallbackFormat="webp" width={1026} widths={[400, 800, 1026]} sizes={tileSizes} />
+              </a>
+              <div class="body">
+                <h3><a href={unitHref(lang, s)} class="plain">{u.name}</a>{' '}<sup>{u.tag}</sup></h3>
+                <p>{u.text}</p>
+                <div class="links">
+                  <WaButton text={t.pages[s].wa} place={`${s}:units`}>{t.pages[s].cta}</WaButton>
+                  <a href={unitHref(lang, s)} class="ul tap">{t.units.more(u.name)}</a>
+                </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
         <div class="case">
           <a href={wa(t.waGroup)} class="chat" data-wa="group:chat">
             <svg aria-hidden="true" viewBox="0 0 44 24" width="44" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 12h42M31 1l11 11-11 11"></path></svg>
-            <span class="ul" style="font-size: 32px; letter-spacing: -.02em">{t.units.chat}</span>
+            <span class="ul">{t.units.chat}</span>
           </a>
           <div>
             <p class="big">{t.units.ship[0]}<br>{t.units.ship[1]}</p>
@@ -124,31 +109,48 @@ const gallery = [
       </div>
     </section>
 
-    <section class="statement">
-      <div class="pad">
-        <div class="two">
-          <h2 class="state" style="max-width: 15ch">{t.statement}</h2>
-          <div data-slides>
-            <div class="tile wide" data-reveal>
-              <div class="track" data-track tabindex="0" role="group" aria-label={t.slides.label}>
-                {slides.map((s) => (
-                  <Picture src={s.src} alt={s.alt} formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 50vw" />
-                ))}
-              </div>
-            </div>
-            <div class="slides-nav">
-              <button type="button" class="navbtn" data-prev aria-label={t.slides.prev}>←</button>
-              <button type="button" class="navbtn" data-next aria-label={t.slides.next}>→</button>
-              <span data-label aria-live="polite">1 / {slides.length}</span>
-            </div>
-          </div>
-        </div>
+    <section id="layanan" class="inset services" data-services>
+      <div class="pad picker" style={`--n:${pickerRows}`}>
+        <h2 class="state svc-title">{t.services.title}</h2>
+        {picker.map((g, gi) => (
+          <>
+            <h3 class="svc-unit">{g.name}</h3>
+            {g.items.map((s, i) => {
+              const open = gi === 0 && i === 0;
+              const id = `svc-${g.slug}-${i}`;
+              return (
+                <>
+                  <button type="button" class="svc" aria-expanded={open ? 'true' : 'false'} aria-controls={id}>{s.title}</button>
+                  <div class="panel" id={id} hidden={!open}>
+                    <div class="tile wide">
+                      <Picture src={s.photo} alt="" formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 50vw" />
+                    </div>
+                    <p class="panel-text">{s.text}</p>
+                    <div class="links">
+                      <WaButton text={t.services.message(g.name, s.title)} place={`${g.slug}:services`}>{t.services.ask}</WaButton>
+                      <a href={unitHref(lang, g.slug)} class="ul tap">{t.units.more(g.name)}</a>
+                    </div>
+                  </div>
+                </>
+              );
+            })}
+          </>
+        ))}
       </div>
     </section>
 
     <section class="inset dark">
       <div class="pad">
-        <div class="two">
+        <div class="clients-h">
+          <h2 id="klien">{t.dark.clients}</h2>
+          <p>{t.dark.proof[0]} <a href={legalHref(lang)} class="ul">{t.dark.proof[1]}</a></p>
+        </div>
+        <div class="logos">
+          {clients.map(([src, alt]) => (
+            <div><Image src={src} alt={alt} width={Math.round(src.width / 2)} densities={[1, 2]} /></div>
+          ))}
+        </div>
+        <div class="two reach">
           <h2 class="state" style="max-width: 17ch">{t.dark.title}</h2>
           <div class="tile wide" data-reveal>
             <Picture src={logisticsPhotos.dock} alt={t.units.alt.logistics.dock} formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 50vw" />
@@ -158,9 +160,10 @@ const gallery = [
           <div>
             <p class="stat-label">{t.dark.unitsLabel}</p>
             <p class="acc" style="margin-top: 10px; display: flex; align-items: flex-start; gap: 16px">
-              <span style="font-size: clamp(160px, 22vw, 330px); line-height: .78; letter-spacing: -.06em">{t.units.items.length}</span>
+              <span style="font-size: clamp(160px, 22vw, 330px); line-height: .78; letter-spacing: -.04em">{LIVE_UNITS.length}</span>
               <span style="font-size: clamp(36px, 4vw, 60px); letter-spacing: -.03em; margin-top: 12px">{t.dark.unitWord}</span>
             </p>
+            <p class="stat-label" style="margin-top: 28px">{t.dark.soon}</p>
           </div>
           <div style="display: grid; gap: 36px">
             {t.dark.stats.map((s) => <div><p class="stat-label">{s.label}</p><p class="acc stat-value">{s.value}</p></div>)}
@@ -169,12 +172,6 @@ const gallery = [
           <div class="tile wide" data-reveal>
             <Picture src={logisticsPhotos.pallets} alt={t.units.alt.logistics.pallets} style="object-position: bottom" formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 45vw" />
           </div>
-        </div>
-        <h2 id="klien" class="clients-h">{t.dark.clients}</h2>
-        <div class="logos">
-          {clients.map(([src, alt]) => (
-            <div><Image src={src} alt={alt} height={110} densities={[1, 2]} /></div>
-          ))}
         </div>
       </div>
     </section>
@@ -190,42 +187,8 @@ const gallery = [
       </div>
     </section>
 
-    <section id="layanan" class="inset services" data-services>
-      <div class="pad picker" style={`--n:${t.services.items.length}`}>
-        <h2 class="acc svc-title">{t.services.title}</h2>
-        {t.services.items.map((s, i) => (
-          <>
-            <button type="button" class="svc" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`svc-${i}`}>{s.label}</button>
-            <div class="panel" id={`svc-${i}`} hidden={i !== 0}>
-              <div class="tile wide">
-                <Picture src={servicePhotos[i] ?? unitPhotos[slug(s.unit)]} alt="" formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 50vw" />
-              </div>
-              <div>
-                <p style="margin: 0 0 6px; font-size: 18px; color: #6B6B6B">{s.unit}</p>
-                <p class="panel-text">{s.text}</p>
-              </div>
-              <a href={wa(t.services.message(s.unit, s.label))} data-wa={`${slug(s.unit)}:services`} class="ul acc tap" style="font-size: 22px; align-self: flex-start">{t.services.ask}</a>
-            </div>
-          </>
-        ))}
-      </div>
-      <div class="pad three" style="border-top: 1px solid #E2E2E2">
-        {t.services.extras.map(([a, b]) => <div class="extra">{a}<br>{b}</div>)}
-      </div>
-    </section>
-
-    <section class="gallery">
-      <div class="pad">
-        <h2 class="state" style="max-width: 15ch">{t.gallery.title}</h2>
-        <div class="mosaic">
-          {gallery.map((g) => (
-            <Picture src={g.src} alt={g.alt} formats={['avif']} fallbackFormat="webp" width={1200} widths={[400, 800, 1200]} sizes={g.span ? '(max-width: 900px) 100vw, 50vw' : '(max-width: 900px) 50vw, 25vw'} pictureAttributes={{ class: g.span, 'data-reveal': '' }} />
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="inset reel" aria-label={t.reel.label} data-reel>
+    {/* Hidden on phones: the route labels are part of the footage and too small to read there. */}
+    <section class="inset reel hide-sm" aria-label={t.reel.label} data-reel>
       <video muted playsinline loop preload="none" data-poster="/video/reel-poster.webp" aria-hidden="true">
         <source src="/video/reel.webm" type="video/webm" />
         <source src="/video/reel.mp4" type="video/mp4" />
@@ -233,16 +196,7 @@ const gallery = [
       <button type="button" class="reel-toggle" data-reel-toggle data-play={t.reel.play} data-pause={t.reel.pause}>{t.reel.play}</button>
     </section>
 
-    <section id="kontak" class="inset contact">
-      <div class="pad">
-        <h2 class="state" style="font-size: clamp(48px, 6.4vw, 96px); line-height: .98; max-width: 14ch">{t.cta}</h2>
-        <div class="line">
-          <a href={wa(t.waGroup)} class="ul tap" style="font-size: 32px" data-wa="group:contact">{PHONE_DISPLAY}</a>
-          <a href={`mailto:${EMAIL}`} class="plain tap">{EMAIL}</a>
-          <span>{t.address}</span>
-        </div>
-      </div>
-    </section>
+    <ContactBlock lang={lang} />
   </main>
 
   <SiteFooter lang={lang} home="" />
@@ -256,32 +210,6 @@ const gallery = [
       el.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
       obs.disconnect();
     }).observe(el);
-
-  // Photo carousel: a native scroll-snap row, so swiping and arrow keys work without this script.
-  const slides = document.querySelector('[data-slides]');
-  if (slides) {
-    preload(slides);
-    const track = slides.querySelector<HTMLElement>('[data-track]')!;
-    const label = slides.querySelector<HTMLElement>('[data-label]')!;
-    const n = track.children.length;
-    let at = 0;
-    const show = (k: number) => {
-      at = (k + n) % n;
-      label.textContent = `${at + 1} / ${n}`;
-    };
-    const go = (d: number) => {
-      show(at + d);
-      track.scrollTo({ left: at * track.clientWidth });
-    };
-    slides.querySelector('[data-prev]')!.addEventListener('click', () => go(-1));
-    slides.querySelector('[data-next]')!.addEventListener('click', () => go(1));
-    // Read the position only after scrolling settles, so quick clicks still count from the target photo.
-    let settle = 0;
-    track.addEventListener('scroll', () => {
-      clearTimeout(settle);
-      settle = window.setTimeout(() => show(Math.round(track.scrollLeft / track.clientWidth)), 120);
-    });
-  }
 
   // Service picker: one service open at a time. Beside the list on wide screens, under the tapped
   // row on phones, where the photos are not shown and so not fetched.

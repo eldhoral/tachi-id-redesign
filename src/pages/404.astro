@@ -1,19 +1,46 @@
 ---
+// One file serves every unknown address, so it holds both languages; the script picks the one in the URL.
 import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import { copy } from '../i18n';
+import { unitHref, slugOf } from '../unitPhotos';
+import WaButton from '../components/WaButton.astro';
 import markWhite from '../assets/tachi-mark-white.png';
-const { id, en } = copy;
 ---
-<Base lang="id" title={`${id.notFound.title} | Tachi Group`} description={id.notFound.text} noindex>
-  <main class="k hero" style="min-height: 100vh">
-    <div class="pad" style="padding-top: 40px; display: flex; flex-direction: column; gap: 24px; font-size: 22px">
-      <a href="/" class="brand plain" style="margin-bottom: 32px"><Image src={markWhite} alt="Tachi Group" height={40} densities={[1, 2, 3]} loading="eager" /></a>
-      <h1 class="state">{id.notFound.title}</h1>
-      <p style="margin: 0">{id.notFound.text}</p>
-      <a href="/" class="ul">{id.notFound.home}</a>
-      <p lang="en" style="margin: 24px 0 0; opacity: .8">{en.notFound.title}. <a href="/en/" class="ul">{en.notFound.home}</a></p>
-    </div>
-    <p aria-hidden="true" class="huge" style="margin: auto 0 0; padding-left: 30px; font-size: 31vw; transform: translateY(14%)"><span>404</span></p>
+<Base lang="id" title={`${copy.id.notFound.title} | Tachi Group`} description={copy.id.notFound.text} noindex>
+  <main class="k hero lost">
+    {(['id', 'en'] as const).map((lang) => {
+      const t = copy[lang];
+      const home = lang === 'id' ? '/' : '/en/';
+      return (
+        <div class="pad" lang={lang} data-title={`${t.notFound.title} | Tachi Group`} hidden={lang === 'en'}>
+          <a href={home} class="brand plain"><Image src={markWhite} alt="Tachi Group" height={40} densities={[1, 2, 3]} loading="eager" /></a>
+          <h1 class="state">{t.notFound.title}</h1>
+          <p>{t.notFound.text}</p>
+          <div class="links">
+            <WaButton text={t.waGroup} place="group:contact">{t.nav.cta}</WaButton>
+            <a href={home} class="ul tap">{t.notFound.home}</a>
+          </div>
+          <p>{t.notFound.units}</p>
+          <nav aria-label={t.nav.units} class="links">
+            {t.units.items.map((u) => <a href={unitHref(lang, slugOf(u.name))} class="ul tap">{u.name}</a>)}
+          </nav>
+        </div>
+      );
+    })}
+    <script is:inline>
+      if (location.pathname.startsWith('/en/')) {
+        document.documentElement.lang = 'en';
+        document.querySelectorAll('main > [lang]').forEach((el) => {
+          el.hidden = el.lang !== 'en';
+          if (!el.hidden) document.title = el.dataset.title;
+        });
+      }
+    </script>
+    <p aria-hidden="true" class="huge"><span>404</span></p>
   </main>
 </Base>
+
+<script>
+  import '../scripts/common';
+</script>

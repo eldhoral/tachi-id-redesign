@@ -1,0 +1,24 @@
+---
+// Closing block of every page: what to send, the WhatsApp action, then the other ways to reach us.
+import { copy, legalHref, MAP, PHONE_DISPLAY, EMAIL, type Lang, type UnitSlug } from '../i18n';
+import UnitChat from './UnitChat.astro';
+import WaButton from './WaButton.astro';
+
+interface Props { lang: Lang; unit?: UnitSlug }
+const { lang, unit } = Astro.props;
+const t = copy[lang];
+const p = unit && t.pages[unit];
+---
+<section id="kontak" class="inset contact">
+  <div class="pad">
+    <h2 class="state">{p ? p.closing : t.cta}</h2>
+    <p class="hint">{p ? p.hint : t.contact.hint}</p>
+    {p ? <WaButton text={p.wa} place={`${unit}:contact`}>{p.cta}</WaButton> : <UnitChat lang={lang} place="contact" />}
+    <div class="line">
+      <a href={`tel:${PHONE_DISPLAY.replaceAll(' ', '')}`} class="ul tap" aria-label={`${t.contact.call} ${PHONE_DISPLAY}`}>{PHONE_DISPLAY}</a>
+      <a href={`mailto:${EMAIL}`} class="ul tap">{EMAIL}</a>
+      <a href={MAP} class="ul tap" target="_blank" rel="noopener" title={t.contact.map}>{t.address}</a>
+      {Astro.url.pathname !== legalHref(lang) && <a href={legalHref(lang)} class="ul tap">{t.contact.legal}</a>}
+    </div>
+  </div>
+</section>

@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
-import { copy, wa, orgHref, PHONE_DISPLAY, EMAIL, type Lang } from '../i18n';
+import ContactBlock from './ContactBlock.astro';
+import { copy, orgHref, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -22,18 +23,19 @@ const schema = [{
   <div class="k">
     <a class="skip" href="#main">{t.skip}</a>
 
-    <section class="hero unit-hero">
-      <TopBar lang={lang} home={home} alt={orgHref(lang === 'id' ? 'en' : 'id')} />
-      <div class="pad" style="margin-top: 88px">
-        <nav aria-label={t.unitPage.crumbs} class="crumbs">
-          <a href={home} class="plain">Tachi Group</a> / <span aria-current="page">{o.title}</span>
-        </nav>
-        <h1 class="unit-h1">{o.title}</h1>
-        <p class="lead">{o.lead}</p>
-      </div>
-    </section>
+    <TopBar lang={lang} home={home} alt={orgHref(lang === 'id' ? 'en' : 'id')} />
 
     <main id="main">
+      <section class="hero unit-hero">
+        <div class="pad page-intro">
+          <nav aria-label={t.unitPage.crumbs} class="crumbs">
+            <a href={home} class="plain">Tachi Group</a> / <span aria-current="page">{o.title}</span>
+          </nav>
+          <h1 class="unit-h1">{o.title}</h1>
+          <p class="lead">{o.lead}</p>
+        </div>
+      </section>
+
       <div class="pad org">
         <ul role="list">
           <li>
@@ -47,16 +49,7 @@ const schema = [{
         </ul>
       </div>
 
-      <section id="kontak" class="inset contact">
-        <div class="pad">
-          <h2 class="state" style="font-size: clamp(48px, 6.4vw, 96px); line-height: .98; max-width: 14ch">{t.cta}</h2>
-          <div class="line">
-            <a href={wa(t.waGroup)} class="ul tap" style="font-size: 32px" data-wa="group:contact">{PHONE_DISPLAY}</a>
-            <a href={`mailto:${EMAIL}`} class="plain tap">{EMAIL}</a>
-            <span>{t.address}</span>
-          </div>
-        </div>
-      </section>
+      <ContactBlock lang={lang} />
     </main>
 
     <SiteFooter lang={lang} home={home} />

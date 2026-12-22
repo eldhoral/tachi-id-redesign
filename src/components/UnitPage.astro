@@ -8,7 +8,9 @@ import wustari from '../assets/portfolio/wustari.webp';
 import Base from '../layouts/Base.astro';
 import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
-import { copy, wa, UNIT_SLUGS, PHONE_DISPLAY, EMAIL, type Lang, type UnitSlug } from '../i18n';
+import ContactBlock from './ContactBlock.astro';
+import WaButton from './WaButton.astro';
+import { copy, legalHref, UNIT_SLUGS, type Lang, type UnitSlug } from '../i18n';
 import { unitPhotos, unitHref, slugOf } from '../unitPhotos';
 import LogisticsPhotos from './LogisticsPhotos.astro';
 
@@ -57,34 +59,37 @@ if (!soon) {
   <div class="k">
     <a class="skip" href="#main">{t.skip}</a>
 
-    <section class="hero unit-hero">
-      <TopBar lang={lang} home={home} alt={unitHref(other, slug)} waText={p.wa} unit={slug} />
-      <div class="pad unit-intro">
-        <div>
-          <nav aria-label={t.unitPage.crumbs} class="crumbs">
-            <a href={home} class="plain">Tachi Group</a> / <span aria-current="page">{p.name}</span>
-          </nav>
-          <h1 class="unit-h1">{p.name}</h1>
-          {soon && <p class="soon-badge">{t.unitPage.soon}</p>}
-          <p class="lead">{p.lead}</p>
-          <a href={wa(p.wa)} class="hero-cta show" data-wa={`${slug}:hero`}>
-            <span>{p.cta}</span>
-            <svg aria-hidden="true" viewBox="0 0 44 24" width="32" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 12h42M31 1l11 11-11 11"></path></svg>
-          </a>
-        </div>
-        <div class="tile" data-reveal>
-          <Picture src={unitPhotos[slug]} alt={unit.alt} formats={['avif']} fallbackFormat="webp" width={1026} widths={[400, 800, 1026]} sizes="(max-width: 900px) 100vw, 640px" loading="eager" fetchpriority="high" />
-        </div>
-      </div>
-    </section>
+    <TopBar lang={lang} home={home} alt={unitHref(other, slug)} waText={p.wa} unit={slug} ownServices={p.services.length > 0} />
 
     <main id="main">
+      <section class="hero unit-hero">
+        <div class="pad unit-intro">
+          <div>
+            <nav aria-label={t.unitPage.crumbs} class="crumbs">
+              <a href={home} class="plain">Tachi Group</a> / <span aria-current="page">{p.name}</span>
+            </nav>
+            <h1 class="unit-h1">{p.name}</h1>
+            {soon && <p class="soon-badge">{t.unitPage.soon}</p>}
+            <p class="lead">{p.lead}</p>
+            <WaButton text={p.wa} place={`${slug}:hero`}>{p.cta}</WaButton>
+          </div>
+          <div class="tile" data-reveal>
+            <Picture src={unitPhotos[slug]} alt={unit.alt} formats={['avif']} fallbackFormat="webp" width={1026} widths={[400, 800, 1026]} sizes="(max-width: 900px) 100vw, 640px" loading="eager" fetchpriority="high" />
+          </div>
+        </div>
+      </section>
+
       {p.services.length > 0 && (
-        <section class="pad unit-sec">
+        <section id="layanan" class="pad unit-sec">
           <h2 class="state">{p.servicesTitle || t.unitPage.servicesTitle}</h2>
           {slug === 'logistics' && <LogisticsPhotos lang={lang} show={['sea', 'air', 'loading', 'warehouse']} />}
           <ul class="rows unit-list">
-            {p.services.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+            {p.services.map((s) => (
+              <li>
+                <h3>{s.title}</h3>
+                <p>{s.text}{'proof' in s && <> <a href={`${legalHref(lang)}#${s.proof}`} class="ul">{t.unitPage.proof}</a></>}</p>
+              </li>
+            ))}
           </ul>
         </section>
       )}
@@ -127,7 +132,7 @@ if (!soon) {
             return (
               <li>
                 <a href={unitHref(lang, s)} class="plain">
-                  <span class="name">{u.name}<sup>{u.tag}</sup></span>
+                  <span class="name">{u.name}{' '}<sup>{u.tag}</sup></span>
                   <svg aria-hidden="true" viewBox="0 0 44 24" width="44" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 12h42M31 1l11 11-11 11"></path></svg>
                 </a>
               </li>
@@ -136,16 +141,7 @@ if (!soon) {
         </ul>
       </section>
 
-      <section id="kontak" class="inset contact">
-        <div class="pad">
-          <h2 class="state" style="font-size: clamp(48px, 6.4vw, 96px); line-height: .98; max-width: 14ch">{p.closing}</h2>
-          <div class="line">
-            <a href={wa(p.wa)} class="ul tap" style="font-size: 32px" data-wa={`${slug}:contact`}>{PHONE_DISPLAY}</a>
-            <a href={`mailto:${EMAIL}`} class="plain tap">{EMAIL}</a>
-            <span>{t.address}</span>
-          </div>
-        </div>
-      </section>
+      <ContactBlock lang={lang} unit={slug} />
     </main>
 
     <SiteFooter lang={lang} home={home} waText={p.wa} unit={slug} />
