@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { copy, wa, type Lang } from '../i18n';
+import { copy, wa, legalHref, type Lang } from '../i18n';
 import markWhite from '../assets/tachi-mark-white.png';
 
 interface Props {
@@ -27,7 +27,7 @@ const homeHref = lang === 'id' ? '/' : '/en/';
     <nav aria-label={t.nav.label}>
       <a href={`${home}#unit`} class="plain">{t.nav.units}</a>
       <a href={`${home}#layanan`} class="plain hide-sm">{t.nav.services}</a>
-      <a href={`${home}#legalitas`} class="plain hide-sm">{t.nav.legal}</a>
+      <a href={legalHref(lang)} class="plain hide-sm" aria-current={Astro.url.pathname === legalHref(lang) ? 'page' : undefined}>{t.nav.legal}</a>
     </nav>
     <div class="tools">
       <span class="lang">

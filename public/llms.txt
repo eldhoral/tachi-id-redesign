@@ -16,6 +16,7 @@ Indonesian is the default language; English pages live under /en/.
 
 - [Home](https://tachi.group/): group overview, clients and contact.
 - [English](https://tachi.group/en/): English version.
+- [Legality](https://tachi.group/en/legality/): establishment decree, NIB, NPWP and customs expert certificate.
 
 ## Contact
 

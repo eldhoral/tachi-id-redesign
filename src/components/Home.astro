@@ -10,7 +10,6 @@ import showroom from '../assets/photos/showroom.webp';
 import website from '../assets/photos/website.webp';
 import dimsumMix from '../assets/photos/dimsum-mix.webp';
 import dimsumBao from '../assets/photos/dimsum-bao.webp';
-import certificate from '../assets/ahli-kepabeanan.webp';
 import pertamina from '../assets/clients/pertamina.jpg';
 import siemens from '../assets/clients/siemens.jpg';
 import mayora from '../assets/clients/mayora.jpg';
@@ -237,28 +236,6 @@ const gallery = [
         <source src="/video/reel.mp4" type="video/mp4" />
       </video>
       <button type="button" class="reel-toggle" data-reel-toggle data-play={t.reel.play} data-pause={t.reel.pause}>{t.reel.play}</button>
-    </section>
-
-    <section id="legalitas" class="legal">
-      <div class="pad two">
-        <div>
-          <h2 class="state">{t.legal.title}</h2>
-          <p class="legal-company">{t.legal.company}</p>
-          <figure>
-            <Picture src={certificate} alt={t.legal.certAlt} formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 50vw" />
-            <figcaption>{t.legal.certNote}</figcaption>
-          </figure>
-        </div>
-        <div class="rows">
-          {t.legal.items.map((l) => (
-            <div>
-              <h3 class="acc">{l.label}</h3>
-              <p class="legal-value">{l.value}</p>
-              <p>{l.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
     </section>
 
     <section id="kontak" class="inset contact">

@@ -60,4 +60,14 @@
     <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/foodworks/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/foodworks/"/>
   </url>
+  <url>
+    <loc>https://tachi.group/legalitas/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/legalitas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/legality/"/>
+  </url>
+  <url>
+    <loc>https://tachi.group/en/legality/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tachi.group/legalitas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tachi.group/en/legality/"/>
+  </url>
 </urlset>
