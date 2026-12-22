@@ -94,11 +94,10 @@ a{color:inherit}
 .svc-title{margin:0 0 90px;font-size:26px;font-weight:400;line-height:1.2;max-width:18ch}
 .services .left{padding-right:40px;border-right:1px solid #E2E2E2;padding-bottom:60px}
 .services .right{padding:0 0 60px 40px;display:flex;flex-direction:column;justify-content:center;gap:48px}
-.panel{display:flex;flex-direction:column;gap:48px}
+.panel{display:flex;flex-direction:column;gap:32px}
+.panel .tile{background:#EFEFEF}
 .svc{display:block;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;font-size:clamp(40px,4.6vw,68px);line-height:1.12;letter-spacing:-.035em;color:#8A8A8A;transition:color 250ms ease}
 .svc[aria-pressed="true"]{color:#1E1E1E}
-.blocks{display:grid;grid-template-columns:repeat(3,120px);align-self:center}
-.blocks span{height:70px;background:var(--ac)}
 .extra{padding:120px 10px 110px 20px;font-size:clamp(36px,3.6vw,54px);line-height:1;letter-spacing:-.035em}
 .extra{border-right:1px solid #E2E2E2}
 .extra:first-child{padding-left:10px}
@@ -128,12 +127,15 @@ a{color:inherit}
 .case .body>a{font-size:20px;align-self:flex-start}
 .tile{background:#FFFFFF;height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tile>img,.tile picture,.tile picture img{width:100%;height:100%;object-fit:cover}
-.photos{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.photos{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px}
+.strip{margin-top:16px}
+.tile.wide{height:auto;aspect-ratio:16/10}
 .unit-sec .photos{margin-top:56px}
 .photos .tile{height:auto;aspect-ratio:4/3}
-/* Tachi mark in the corner of the logistics photos */
+/* Tachi mark in the corner of a photo. The file sits in public/: Astro's build drops an asset that
+   only CSS still needs after the <Image> versions are made. */
 .logo{position:relative}
-.logo::after{content:'';position:absolute;left:0;bottom:0;width:56px;height:56px;background:var(--ac) url('../assets/tachi-mark-white.png') center/32px auto no-repeat}
+.logo::after{content:'';position:absolute;left:0;bottom:0;width:56px;height:56px;background:var(--ac) url('/tachi-mark-white.webp') center/32px auto no-repeat}
 .chat{background:var(--ac);height:330px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--on)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px;max-width:520px}
 .pair img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
@@ -255,7 +257,6 @@ a{color:inherit}
   .services .left{border-right:0;padding:0 0 24px}
   .services .right{padding:24px 0 40px;border-top:1px solid #E2E2E2;gap:0}
   .svc{font-size:40px;padding:2px 0}
-  .blocks{display:none}
   .panel{gap:20px}
   .panel p:last-child{font-size:24px!important}
   .extra{border-right:0!important;border-bottom:1px solid #E2E2E2;padding:28px 0;font-size:32px}
@@ -277,6 +278,8 @@ a{color:inherit}
   .chat .ul{font-size:28px!important}
   .pair{margin-top:24px}
   .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .photos .tile:last-child:nth-child(odd){grid-column:1/-1}
+  .strip{margin-top:8px}
   .unit-sec .photos{margin-top:32px}
   .photos .logo::after{width:40px;height:40px;background-size:24px auto}
 

@@ -23,6 +23,7 @@ import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
 import { unitPhotos, slugOf as slug, unitHref } from '../unitPhotos';
 import LogisticsPhotos from './LogisticsPhotos.astro';
+import { logisticsPhotos } from '../logisticsPhotos';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -38,6 +39,8 @@ const clients = [
 const T = [1,1,1,1,1, 0,0,1,0,0, 0,0,1,0,0, 0,0,1,2,3, 0,0,1,0,0, 0,0,1,0,0, 0,0,4,0,0];
 const fill = ['transparent', 'var(--ac)', '#0B2E66', '#1E1E1E', '#9CC3F0'];
 
+// Service picker photos: the first four services are Tachi Logistics, the rest use their unit's photo.
+const servicePhotos = [logisticsPhotos.air, logisticsPhotos.racks, logisticsPhotos.van, logisticsPhotos.yard];
 const tileSizes = '(max-width: 900px) 100vw, 513px';
 ---
 <div class="k">
@@ -61,7 +64,12 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
   <main id="main">
     <section class="statement">
       <div class="pad">
-        <h2 class="state" style="max-width: 15ch">{t.statement}</h2>
+        <div class="two">
+          <h2 class="state" style="max-width: 15ch">{t.statement}</h2>
+          <div class="tile logo wide" data-reveal>
+            <Picture src={logisticsPhotos.sea} alt={t.units.alt.logistics.sea} formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 50vw" />
+          </div>
+        </div>
         <div class="two points">
           <div aria-hidden="true" class="px" data-reveal-group>
             {T.map((v, i) => <span style={`background:${fill[v]};--d:${i * 45}ms`}></span>)}
@@ -109,13 +117,12 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
           </div>
         </div>
         <div class="right">
-          <div aria-hidden="true" class="blocks">
-            <span></span><span style="background: #1E1E1E"></span><span></span>
-            <span></span><span style="background: #FFFFFF"></span><span></span>
-          </div>
           <div aria-live="polite">
             {t.services.items.map((s, i) => (
               <div class="panel" data-panel={i} hidden={i !== 0}>
+                <div class="tile logo wide">
+                  <Picture src={servicePhotos[i] ?? unitPhotos[slug(s.unit)]} alt="" formats={['avif']} fallbackFormat="webp" width={1300} widths={[400, 800, 1300]} sizes="(max-width: 900px) 100vw, 50vw" />
+                </div>
                 <div>
                   <p style="margin: 0 0 6px; font-size: 18px; color: #6B6B6B">{s.unit}</p>
                   <p style="margin: 0; font-size: 30px; line-height: 1.2; letter-spacing: -.02em; max-width: 22ch">{s.text}</p>
@@ -154,6 +161,10 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
       </div>
     </section>
 
+    <div class="inset strip">
+      <LogisticsPhotos lang={lang} show={['loading', 'warehouse', 'truck']} />
+    </div>
+
     <section id="unit" class="units">
       <div class="pad">
         <h2 class="state units-title">{t.units.title}</h2>
@@ -167,7 +178,6 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
               <p>{u.text}</p>
               <a href={wa(t.units.hello(u.name))} class="ul acc tap" data-wa={`${slug(u.name)}:units`}>{u.cta}</a>
             </div>
-            {slug(u.name) === 'logistics' && <LogisticsPhotos lang={lang} more />}
           </article>
         ))}
         <div class="case">
@@ -220,6 +230,12 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.i === i)));
       panels.forEach((p) => (p.hidden = p.dataset.panel !== i));
     };
+    // Fetch the hidden panels' photos once the picker is on screen, so switching never shows a blank tile.
+    new IntersectionObserver(([e], obs) => {
+      if (!e.isIntersecting) return;
+      services.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
+      obs.disconnect();
+    }).observe(services);
     for (const b of buttons) for (const ev of ['click', 'pointerenter', 'focus']) b.addEventListener(ev, pick);
   }
 

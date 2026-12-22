@@ -83,7 +83,7 @@ if (!soon) {
       {p.services.length > 0 && (
         <section class="pad unit-sec">
           <h2 class="state">{p.servicesTitle || t.unitPage.servicesTitle}</h2>
-          {slug === 'logistics' && <LogisticsPhotos lang={lang} />}
+          {slug === 'logistics' && <LogisticsPhotos lang={lang} show={['sea', 'air', 'loading', 'warehouse']} />}
           <ul class="rows unit-list">
             {p.services.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
           </ul>
