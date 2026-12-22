@@ -13,7 +13,7 @@ npx wrangler dev  # after a build: the real Worker, redirects and /api/wa on :87
 ```
 
 Copy for both languages lives in `src/i18n.ts`. Indonesian is served at `/`, English at `/en/`.
-The video band is rendered from `video/` (a separate Remotion project, see its `package.json`).
+The hero video and the video band are rendered from `video/` (a separate Remotion project, see its `package.json`).
 
 ## Cloudflare
 

@@ -5,7 +5,8 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "render": "remotion render src/index.ts Reel out/reel-master.mp4 --codec h264 --crf 16",
-    "web": "sh encode.sh"
+    "web": "sh encode.sh",
+    "hero": "remotion render src/index.ts Hero out/hero-master.mp4 --codec h264 --crf 16 && sh hero.sh"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.539",

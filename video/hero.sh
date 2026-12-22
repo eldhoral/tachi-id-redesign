@@ -1,17 +1,15 @@
 #!/bin/sh
-# Hero background loop: the tollway clip slowed from 30 to 24 fps (every frame is a real one, since
-# interpolated frames smear the cars), cropped above the road sign. Its last 0.75s cross-fades into
-# its first, so the loop has no seam. Silent. MP4 only: a VP9 version came out larger.
+# Turn the Remotion hero master into what the site serves: 900p for wide screens, a smaller middle
+# crop for phones, and a poster for each. Silent H.264, faststart. Run by `npm run hero`.
+# If Remotion's own headless browser crashes on start, pass the render an installed Chrome:
+# --browser-executable="<path to Chrome>" --chrome-mode=chrome-for-testing
 set -e
-IN=public/clips/tollway.mp4
+IN=out/hero-master.mp4
 OUT=../public/video
-mkdir -p out
-ffmpeg -loglevel error -y -i "$IN" -an -filter_complex "\
-[0:v]crop=1248:702:330:0,scale=1280:720:flags=lanczos,setpts=N/24/TB,fps=24,split[a][b];\
-[a]trim=0.75,setpts=PTS-STARTPTS[body];[b]trim=0:0.75,setpts=PTS-STARTPTS[head];\
-[body][head]xfade=transition=fade:duration=0.75:offset=3.25,format=yuv420p[v]" \
-  -map "[v]" -c:v libx264 -crf 14 out/hero-master.mp4
-ffmpeg -loglevel error -y -i out/hero-master.mp4 -c:v libx264 -preset slow -crf 27 -profile:v high -movflags +faststart "$OUT/hero.mp4"
-ffmpeg -loglevel error -y -i out/hero-master.mp4 -frames:v 1 out/hero-poster.png
-cwebp -quiet -q 50 out/hero-poster.png -o "$OUT/hero-poster.webp"
+X264="-an -c:v libx264 -preset slow -profile:v high -pix_fmt yuv420p -movflags +faststart"
+ffmpeg -loglevel error -y -i "$IN" -vf "scale=1600:900:flags=lanczos" $X264 -crf 34 "$OUT/priok.mp4" &
+ffmpeg -loglevel error -y -i "$IN" -vf "crop=720:1080,scale=600:900:flags=lanczos" $X264 -crf 33 "$OUT/priok-phone.mp4" &
+wait
+ffmpeg -loglevel error -y -ss 2 -i "$IN" -frames:v 1 -vf "scale=1280:720:flags=lanczos" out/priok-poster.png
+cwebp -quiet -q 50 out/priok-poster.png -o "$OUT/priok-poster.webp"
 ls -la "$OUT"
