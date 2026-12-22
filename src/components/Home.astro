@@ -145,6 +145,21 @@ const gallery = [
       </div>
     </section>
 
+    <section class="vision">
+      <div class="pad">
+        <div class="two">
+          <h2 class="state acc">{t.vision.title}<sup>{t.vision.unit}</sup></h2>
+          <p class="vision-text">{t.vision.text}</p>
+        </div>
+        <div class="two">
+          <h2 class="state acc">{t.vision.missionTitle}<sup>{t.vision.unit}</sup></h2>
+          <ul class="rows">
+            {t.vision.mission.map((m) => <li>{m}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section id="layanan" class="inset services" data-services>
       <div class="pad two" style="gap: 0">
         <div class="left">

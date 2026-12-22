@@ -105,6 +105,13 @@ a{color:inherit}
 .extra:first-child{padding-left:10px}
 .extra:last-child{border-right:0}
 
+/* vision and mission */
+.vision{padding:120px 0}
+.vision .two+.two{margin-top:96px}
+.vision sup{font-size:20px;letter-spacing:0;vertical-align:top;margin-left:10px}
+.vision-text{margin:0;font-size:clamp(28px,3vw,44px);line-height:1.15;letter-spacing:-.03em;text-wrap:pretty}
+.vision ul{list-style:none;margin:0;padding:0;font-size:26px;letter-spacing:-.02em;text-wrap:balance}
+
 /* photo gallery: single photos set the row height, the big and wide ones fill their cells */
 .gallery{background:var(--ac);color:var(--on);margin-top:120px;padding:120px 0 140px}
 .mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:72px}
@@ -264,6 +271,10 @@ a{color:inherit}
   .extra{border-right:0!important;border-bottom:1px solid #E2E2E2;padding:28px 0;font-size:32px}
   .extra:last-child{border-bottom:0}
 
+  .vision{padding:72px 0}
+  .vision .two{gap:20px}
+  .vision .two+.two{margin-top:56px}
+  .vision ul{font-size:22px}
   .gallery{margin-top:16px;padding:56px 0 72px}
   .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:40px}
   .mosaic .big,.mosaic .wide{grid-area:auto/span 2;aspect-ratio:16/10}

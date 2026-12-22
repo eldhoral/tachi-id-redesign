@@ -32,6 +32,20 @@ const id = {
     reach: 'Domestik & internasional',
     clients: 'Perusahaan yang sudah bekerja dengan unit kami',
   },
+  // From the Tachi Logistics company profile, slide 3. It is that unit's vision, not the group's.
+  vision: {
+    unit: 'Tachi Logistics',
+    title: 'Visi',
+    text: 'Menjadi perusahaan logistik yang unggul, inovatif, dan berkelanjutan, dengan jaringan distribusi terintegrasi di Indonesia dan ke mancanegara.',
+    missionTitle: 'Misi',
+    mission: [
+      'Mengirim barang pelanggan dengan cepat, aman, dan efisien.',
+      'Membangun kerja sama jangka panjang dengan setiap pelanggan.',
+      'Melatih tim yang profesional di setiap lini operasional.',
+      'Memakai sistem digital dari pemesanan sampai pelacakan kiriman.',
+      'Menjalankan operasional yang ramah lingkungan dan berkelanjutan.',
+    ],
+  },
   services: {
     title: 'Pilih layanan, kami hubungkan ke tim yang menanganinya',
     groupLabel: 'Pilih layanan',
@@ -249,6 +263,20 @@ const en: typeof id = {
     reachLabel: 'Coverage',
     reach: 'Domestic & international',
     clients: 'Companies that already work with our units',
+  },
+  // From the Tachi Logistics company profile, slide 3. It is that unit's vision, not the group's.
+  vision: {
+    unit: 'Tachi Logistics',
+    title: 'Vision',
+    text: 'To be a leading, innovative and sustainable logistics company, with an integrated distribution network in Indonesia and abroad.',
+    missionTitle: 'Mission',
+    mission: [
+      'Deliver customers’ goods quickly, safely and efficiently.',
+      'Build long term partnerships with every customer.',
+      'Train a professional team in every line of operations.',
+      'Use digital systems from booking to shipment tracking.',
+      'Run operations that are sustainable and kind to the environment.',
+    ],
   },
   services: {
     title: 'Pick a service and we connect you to the team that runs it',
