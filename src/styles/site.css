@@ -107,9 +107,11 @@ a{color:inherit}
 
 /* vision and mission */
 .vision{padding:120px 0}
-.vision .two+.two{margin-top:96px}
-.vision sup{font-size:20px;letter-spacing:0;vertical-align:top;margin-left:10px}
-.vision-text{margin:0;font-size:clamp(28px,3vw,44px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+/* one grid for both rows: the first column is as wide as the longer word, so the text starts close to it */
+.vision .pad{display:grid;grid-template-columns:auto minmax(0,1fr);gap:96px 64px;align-items:start}
+.vision h2{margin:0;font-size:clamp(88px,11vw,168px);font-weight:400;letter-spacing:-.05em;line-height:.8}
+.vision small{display:block;margin-top:20px;font-size:20px;letter-spacing:0;line-height:1.2}
+.vision p{margin:0;font-size:clamp(28px,3vw,44px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
 .vision ul{list-style:none;margin:0;padding:0;font-size:26px;letter-spacing:-.02em;text-wrap:balance}
 
 /* photo gallery: single photos set the row height, the big and wide ones fill their cells */
@@ -272,8 +274,8 @@ a{color:inherit}
   .extra:last-child{border-bottom:0}
 
   .vision{padding:72px 0}
-  .vision .two{gap:20px}
-  .vision .two+.two{margin-top:56px}
+  .vision .pad{grid-template-columns:minmax(0,1fr);gap:28px}
+  .vision h2~h2{margin-top:44px}
   .vision ul{font-size:22px}
   .gallery{margin-top:16px;padding:56px 0 72px}
   .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:40px}

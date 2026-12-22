@@ -147,16 +147,12 @@ const gallery = [
 
     <section class="vision">
       <div class="pad">
-        <div class="two">
-          <h2 class="state acc">{t.vision.title}<sup>{t.vision.unit}</sup></h2>
-          <p class="vision-text">{t.vision.text}</p>
-        </div>
-        <div class="two">
-          <h2 class="state acc">{t.vision.missionTitle}<sup>{t.vision.unit}</sup></h2>
-          <ul class="rows">
-            {t.vision.mission.map((m) => <li>{m}</li>)}
-          </ul>
-        </div>
+        <h2 class="acc">{t.vision.title} <small>{t.vision.unit}</small></h2>
+        <p>{t.vision.text}</p>
+        <h2 class="acc">{t.vision.missionTitle} <small>{t.vision.unit}</small></h2>
+        <ul class="rows">
+          {t.vision.mission.map((m) => <li>{m}</li>)}
+        </ul>
       </div>
     </section>
 
