@@ -1,0 +1,26 @@
+---
+// One row per business unit, each linking to its page.
+import { copy, UNIT_SLUGS, type Lang, type UnitSlug } from '../i18n';
+import { unitHref, slugOf } from '../unitPhotos';
+
+interface Props {
+  lang: Lang;
+  /** The unit whose page this is, left out of the list. */
+  except?: UnitSlug;
+}
+const { lang, except } = Astro.props;
+const t = copy[lang];
+---
+<ul class="rows unit-others">
+  {UNIT_SLUGS.filter((s) => s !== except).map((s) => {
+    const u = t.units.items.find((x) => slugOf(x.name) === s)!;
+    return (
+      <li>
+        <a href={unitHref(lang, s)} class="plain">
+          <span class="name">{u.name}{' '}<sup>{u.tag}</sup></span>
+          <svg aria-hidden="true" viewBox="0 0 44 24" width="44" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 12h42M31 1l11 11-11 11"></path></svg>
+        </a>
+      </li>
+    );
+  })}
+</ul>

@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
 import ContactBlock from './ContactBlock.astro';
-import { copy, orgHref, type Lang } from '../i18n';
+import UnitLinks from './UnitLinks.astro';
+import { copy, legalHref, orgHref, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -39,7 +40,7 @@ const schema = [{
       <div class="pad org">
         <ul role="list">
           <li>
-            <p class="org-box org-head"><span>{o.head.role}</span> <strong>{o.head.name}</strong></p>
+            <p class="org-box org-head"><span>{o.head.role}</span> <strong>{o.head.name}</strong> <a href={`${legalHref(lang)}#cert`} class="ul">{o.head.proof}</a></p>
             <ul role="list" class="org-team">
               {o.team.map((p) => (
                 <li><p class="org-box"><span>{p.role}</span> <strong>{p.name}</strong></p></li>
@@ -48,6 +49,11 @@ const schema = [{
           </li>
         </ul>
       </div>
+
+      <section class="pad unit-sec" style="padding-top: 0">
+        <h2 class="state">{t.units.title}</h2>
+        <UnitLinks lang={lang} />
+      </section>
 
       <ContactBlock lang={lang} />
     </main>

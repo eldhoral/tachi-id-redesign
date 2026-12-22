@@ -10,7 +10,8 @@ import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
 import ContactBlock from './ContactBlock.astro';
 import WaButton from './WaButton.astro';
-import { copy, legalHref, UNIT_SLUGS, type Lang, type UnitSlug } from '../i18n';
+import UnitLinks from './UnitLinks.astro';
+import { copy, legalHref, type Lang, type UnitSlug } from '../i18n';
 import { unitPhotos, unitHref, slugOf } from '../unitPhotos';
 import LogisticsPhotos from './LogisticsPhotos.astro';
 
@@ -126,19 +127,7 @@ if (!soon) {
 
       <section class="pad unit-sec">
         <h2 class="state">{t.unitPage.othersTitle}</h2>
-        <ul class="rows unit-others">
-          {UNIT_SLUGS.filter((s) => s !== slug).map((s) => {
-            const u = t.units.items.find((x) => slugOf(x.name) === s)!;
-            return (
-              <li>
-                <a href={unitHref(lang, s)} class="plain">
-                  <span class="name">{u.name}{' '}<sup>{u.tag}</sup></span>
-                  <svg aria-hidden="true" viewBox="0 0 44 24" width="44" height="24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 12h42M31 1l11 11-11 11"></path></svg>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+        <UnitLinks lang={lang} except={slug} />
       </section>
 
       <ContactBlock lang={lang} unit={slug} />
