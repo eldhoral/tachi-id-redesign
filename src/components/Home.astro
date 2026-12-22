@@ -167,7 +167,7 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
               <p>{u.text}</p>
               <a href={wa(t.units.hello(u.name))} class="ul acc tap" data-wa={`${slug(u.name)}:units`}>{u.cta}</a>
             </div>
-            {slug(u.name) === 'logistics' && <LogisticsPhotos lang={lang} />}
+            {slug(u.name) === 'logistics' && <LogisticsPhotos lang={lang} more />}
           </article>
         ))}
         <div class="case">
