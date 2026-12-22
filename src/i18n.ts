@@ -88,6 +88,12 @@ const id = {
     ],
     alt: {
       sabang: 'Pelabuhan Balohan, Sabang',
+      logistics: {
+        sea: 'Kapal kontainer bersandar di pelabuhan dengan derek bongkar muat',
+        air: 'Kargo udara di samping pesawat di apron bandara',
+        loading: 'Forklift memindahkan kardus di depan kontainer merah',
+        warehouse: 'Forklift membawa palet di gudang dengan rak tinggi',
+      },
       tugu: 'Tugu 0 km Merauke–Sabang',
     },
     chat: 'Chat via WhatsApp',
@@ -301,6 +307,12 @@ const en: typeof id = {
     ],
     alt: {
       sabang: 'Balohan Port, Sabang',
+      logistics: {
+        sea: 'Container ship docked at a port beneath loading cranes',
+        air: 'Air cargo beside an aircraft on the airport apron',
+        loading: 'Forklift moving cartons in front of a red container',
+        warehouse: 'Forklift carrying a pallet in a warehouse with tall racks',
+      },
       tugu: 'Kilometre zero monument, Merauke–Sabang',
     },
     chat: 'Chat on WhatsApp',

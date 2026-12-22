@@ -11,6 +11,7 @@ import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
 import { copy, wa, UNIT_SLUGS, PHONE_DISPLAY, EMAIL, type Lang, type UnitSlug } from '../i18n';
 import { unitPhotos, unitHref, slugOf } from '../unitPhotos';
+import LogisticsPhotos from './LogisticsPhotos.astro';
 
 interface Props { lang: Lang; slug: UnitSlug }
 const { lang, slug } = Astro.props;
@@ -72,7 +73,7 @@ if (!soon) {
             <svg aria-hidden="true" viewBox="0 0 44 24" width="32" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 12h42M31 1l11 11-11 11"></path></svg>
           </a>
         </div>
-        <div class="tile" data-reveal>
+        <div class:list={['tile', { logo: slug === 'logistics' }]} data-reveal>
           <Picture src={unitPhotos[slug]} alt={unit.alt} formats={['avif']} fallbackFormat="webp" width={1026} widths={[400, 800, 1026]} sizes="(max-width: 900px) 100vw, 640px" loading="eager" fetchpriority="high" />
         </div>
       </div>
@@ -82,6 +83,7 @@ if (!soon) {
       {p.services.length > 0 && (
         <section class="pad unit-sec">
           <h2 class="state">{p.servicesTitle || t.unitPage.servicesTitle}</h2>
+          {slug === 'logistics' && <LogisticsPhotos lang={lang} />}
           <ul class="rows unit-list">
             {p.services.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
           </ul>

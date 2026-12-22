@@ -128,6 +128,12 @@ a{color:inherit}
 .case .body>a{font-size:20px;align-self:flex-start}
 .tile{background:#FFFFFF;height:300px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tile>img,.tile picture,.tile picture img{width:100%;height:100%;object-fit:cover}
+.photos{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.unit-sec .photos{margin-top:56px}
+.photos .tile{height:auto;aspect-ratio:4/3}
+/* Tachi mark in the corner of the logistics photos */
+.logo{position:relative}
+.logo::after{content:'';position:absolute;left:0;bottom:0;width:56px;height:56px;background:var(--ac) url('../assets/tachi-mark-white.png') center/32px auto no-repeat}
 .chat{background:var(--ac);height:330px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--on)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:36px;max-width:520px}
 .pair img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
@@ -270,6 +276,9 @@ a{color:inherit}
   .chat{height:168px}
   .chat .ul{font-size:28px!important}
   .pair{margin-top:24px}
+  .photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .unit-sec .photos{margin-top:32px}
+  .photos .logo::after{width:40px;height:40px;background-size:24px auto}
 
   .reel{margin-top:24px}
   .reel-toggle{top:8px;right:8px;font-size:14px;padding:0 14px}

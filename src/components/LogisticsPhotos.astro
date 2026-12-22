@@ -1,0 +1,20 @@
+---
+// Unsplash (free licence, no credit required): 2JNNpq4nGls, XtqboezYdBQ, tw_2KG48-vg, laEcTC9zXXg.
+import { Picture } from 'astro:assets';
+import sea from '../assets/photos/logistics-sea.webp';
+import air from '../assets/photos/logistics-air.webp';
+import loading from '../assets/photos/logistics-loading.webp';
+import warehouse from '../assets/photos/logistics-warehouse.webp';
+import { copy, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const alt = copy[Astro.props.lang].units.alt.logistics;
+const photos = [[sea, alt.sea], [air, alt.air], [loading, alt.loading], [warehouse, alt.warehouse]] as const;
+---
+<div class="photos">
+  {photos.map(([src, text]) => (
+    <div class="tile logo" data-reveal>
+      <Picture src={src} alt={text} formats={['avif']} fallbackFormat="webp" width={800} widths={[300, 600, 800]} sizes="(max-width: 900px) 50vw, 25vw" />
+    </div>
+  ))}
+</div>

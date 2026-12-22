@@ -22,6 +22,7 @@ import antariksa from '../assets/clients/antariksa.jpg';
 import TopBar from './TopBar.astro';
 import SiteFooter from './SiteFooter.astro';
 import { unitPhotos, slugOf as slug, unitHref } from '../unitPhotos';
+import LogisticsPhotos from './LogisticsPhotos.astro';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -158,7 +159,7 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
         <h2 class="state units-title">{t.units.title}</h2>
         {t.units.items.map((u, i) => (
           <article class="case">
-            <div class="tile" data-reveal>
+            <div class:list={['tile', { logo: slug(u.name) === 'logistics' }]} data-reveal>
               <Picture src={unitPhotos[slug(u.name)]} alt={u.alt} formats={['avif']} fallbackFormat="webp" width={1026} widths={[400, 800, 1026]} sizes={tileSizes} />
             </div>
             <div class="body">
@@ -166,6 +167,7 @@ const tileSizes = '(max-width: 900px) 100vw, 513px';
               <p>{u.text}</p>
               <a href={wa(t.units.hello(u.name))} class="ul acc tap" data-wa={`${slug(u.name)}:units`}>{u.cta}</a>
             </div>
+            {slug(u.name) === 'logistics' && <LogisticsPhotos lang={lang} />}
           </article>
         ))}
         <div class="case">
